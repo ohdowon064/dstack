@@ -31,13 +31,13 @@ class Manifests(unittest.TestCase):
     def test_ac1_1_marketplace_manifest_exists(self):
         self.check("AC-1.1:")
 
-    def test_ac1_2_marketplace_name_is_tstack(self):
+    def test_ac1_2_marketplace_name_is_dstack(self):
         self.check("AC-1.2:")
 
     def test_ac1_3_marketplace_lists_the_two_plugins(self):
         self.check("AC-1.3:")
 
-    def test_ac1_9_tstack_does_not_depend_on_explain_diff(self):
+    def test_ac1_9_dstack_does_not_depend_on_explain_diff(self):
         self.check("AC-1.9:")
 
     def test_ac2_6_plugin_license_is_mit(self):
@@ -60,7 +60,7 @@ class Manifests(unittest.TestCase):
 
     def test_adr0003_2_version_lives_only_in_the_plugin_manifest(self):
         self.check("R4:")
-        for name in ("tstack", "explain-diff"):
+        for name in ("dstack", "explain-diff"):
             manifest = json.loads((ROOT / "plugins" / name / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
             self.assertIn("version", manifest, "ADR-0003 규칙 2: 버전의 자리는 플러그인 매니페스트다: %s" % name)
 
@@ -81,12 +81,12 @@ class Manifests(unittest.TestCase):
             write_json(tmp, ".claude-plugin/marketplace.json", {
                 "name": "trealworld", "owner": {"name": "x"},
                 "plugins": [
-                    {"name": "tstack", "source": "./tstack", "version": "0.2.0"},
+                    {"name": "dstack", "source": "./dstack", "version": "0.2.0"},
                     {"name": "explain-diff", "source": "./plugins/explain-diff"},
                     {"name": "extra", "source": "./plugins/extra"},
                 ],
             })
-            write_json(tmp, "plugins/tstack/.claude-plugin/plugin.json", {
+            write_json(tmp, "plugins/dstack/.claude-plugin/plugin.json", {
                 "name": "t-stack", "version": "0.2", "license": "Apache-2.0",
                 "dependencies": ["other", {"name": "explain-diff"}],
             })
@@ -94,42 +94,42 @@ class Manifests(unittest.TestCase):
             found = support.manifest_problems(Path(tmp))
         self.assertEqual(
             [
-                "AC-1.2: 마켓플레이스의 name이 tstack이 아니다: trealworld",
-                "AC-1.3: 플러그인의 목록이 tstack, explain-diff의 2개가 아니다: explain-diff, extra, tstack",
-                "AC-1.9: 플러그인 tstack이 dependencies로 explain-diff를 요구한다",
+                "AC-1.2: 마켓플레이스의 name이 dstack이 아니다: trealworld",
+                "AC-1.3: 플러그인의 목록이 dstack, explain-diff의 2개가 아니다: dstack, explain-diff, extra",
+                "AC-1.9: 플러그인 dstack이 dependencies로 explain-diff를 요구한다",
+                "AC-2.6: 플러그인 매니페스트의 license가 MIT가 아니다: dstack (Apache-2.0)",
                 "AC-2.6: 플러그인 매니페스트의 license가 MIT가 아니다: explain-diff (None)",
-                "AC-2.6: 플러그인 매니페스트의 license가 MIT가 아니다: tstack (Apache-2.0)",
                 "ADR-0003 규칙 1: 플러그인 매니페스트에 version이 없다: explain-diff",
-                "R1: 플러그인 매니페스트의 name이 폴더의 이름과 다르다: plugins/tstack (t-stack)",
+                "R1: 플러그인 매니페스트의 name이 폴더의 이름과 다르다: plugins/dstack (t-stack)",
                 "R1: 플러그인의 항목에 맞는 플러그인의 폴더가 없다: extra",
-                "R2: 플러그인의 항목의 source가 ./plugins/tstack이 아니다: ./tstack",
-                "R3: 버전이 점으로 나눈 숫자 3개가 아니다: tstack (0.2)",
-                "R4: 플러그인의 항목이 version을 가진다: tstack",
+                "R2: 플러그인의 항목의 source가 ./plugins/dstack이 아니다: ./dstack",
+                "R3: 버전이 점으로 나눈 숫자 3개가 아니다: dstack (0.2)",
+                "R4: 플러그인의 항목이 version을 가진다: dstack",
             ],
             found,
             "R4: 검사가 틀린 매니페스트의 문제 11개를 모두 찾아야 한다",
         )
 
     def test_ac1_9_checker_reads_the_three_shapes_of_a_dependency(self):
-        for dependency in ("explain-diff", "explain-diff@tstack", {"name": "explain-diff", "version": "^0.1"}):
+        for dependency in ("explain-diff", "explain-diff@dstack", {"name": "explain-diff", "version": "^0.1"}):
             with tempfile.TemporaryDirectory() as tmp:
-                good_manifests(tmp, tstack_extra={"dependencies": [dependency]})
+                good_manifests(tmp, dstack_extra={"dependencies": [dependency]})
                 found = only(support.manifest_problems(Path(tmp)), "AC-1.9:")
             self.assertEqual(
-                ["AC-1.9: 플러그인 tstack이 dependencies로 explain-diff를 요구한다"], found,
+                ["AC-1.9: 플러그인 dstack이 dependencies로 explain-diff를 요구한다"], found,
                 "AC-1.9: 검사가 %r 의 모양을 찾아야 한다" % (dependency,),
             )
         with tempfile.TemporaryDirectory() as tmp:
-            good_manifests(tmp, tstack_extra={"dependencies": ["something-else"]})
+            good_manifests(tmp, dstack_extra={"dependencies": ["something-else"]})
             self.assertEqual([], support.manifest_problems(Path(tmp)), "AC-1.9: 다른 플러그인의 dependency는 허용이다")
 
 
 class Components(unittest.TestCase):
-    def test_ac1_6_tstack_provides_two_skills_and_one_agent(self):
+    def test_ac1_6_dstack_provides_two_skills_and_one_agent(self):
         self.assertEqual(
-            {"skills": ["t-mode", "t-reflect"], "agents": ["t-reviewer"]},
-            support.plugin_components(ROOT, "tstack"),
-            "AC-1.6: 플러그인 tstack은 스킬 t-mode, t-reflect와 agent t-reviewer를 제공해야 한다",
+            {"skills": ["d-mode", "d-reflect"], "agents": ["d-reviewer"]},
+            support.plugin_components(ROOT, "dstack"),
+            "AC-1.6: 플러그인 dstack은 스킬 d-mode, d-reflect와 agent d-reviewer를 제공해야 한다",
         )
 
     def test_ac1_7_explain_diff_provides_one_skill(self):
@@ -155,17 +155,17 @@ class Components(unittest.TestCase):
             )
 
 
-def good_manifests(tmp, tstack_extra=None):
+def good_manifests(tmp, dstack_extra=None):
     write_json(tmp, ".claude-plugin/marketplace.json", {
-        "name": "tstack", "owner": {"name": "x"},
+        "name": "dstack", "owner": {"name": "x"},
         "plugins": [
-            {"name": "tstack", "source": "./plugins/tstack"},
+            {"name": "dstack", "source": "./plugins/dstack"},
             {"name": "explain-diff", "source": "./plugins/explain-diff"},
         ],
     })
-    tstack = {"name": "tstack", "version": "0.2.0", "license": "MIT"}
-    tstack.update(tstack_extra or {})
-    write_json(tmp, "plugins/tstack/.claude-plugin/plugin.json", tstack)
+    dstack = {"name": "dstack", "version": "0.2.0", "license": "MIT"}
+    dstack.update(dstack_extra or {})
+    write_json(tmp, "plugins/dstack/.claude-plugin/plugin.json", dstack)
     write_json(tmp, "plugins/explain-diff/.claude-plugin/plugin.json", {"name": "explain-diff", "version": "0.1.0", "license": "MIT"})
 
 

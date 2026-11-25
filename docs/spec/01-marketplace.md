@@ -31,7 +31,7 @@
 
 | 말 | 뜻 |
 |---|---|
-| 저장소 | GitHub의 `tobyilee/tstack`과 그 작업 사본. |
+| 저장소 | GitHub의 `ohdowon064/dstack`과 그 작업 사본. |
 | 통과한다 | 명령이 끝의 코드 0으로 끝난다. |
 | 실패한다 | 명령이 0이 아닌 끝의 코드로 끝난다. |
 | 설치 명령의 줄 | 글자 `plugin install`이나 `marketplace add`가 있는 줄. |
@@ -51,14 +51,14 @@
 | ID | 수준 | 수용 기준 |
 |---|---|---|
 | AC-1.1 | MUST | 저장소는 뿌리의 `.claude-plugin/marketplace.json`에 마켓플레이스 매니페스트를 **반드시** 가져**야 한다**. |
-| AC-1.2 | MUST | 마켓플레이스 매니페스트의 `name`은 **반드시** `tstack`이어**야 한다**. |
-| AC-1.3 | MUST | 마켓플레이스 매니페스트의 플러그인의 목록은 **반드시** `tstack`과 `explain-diff`의 2개여**야 한다**. |
+| AC-1.2 | MUST | 마켓플레이스 매니페스트의 `name`은 **반드시** `dstack`이어**야 한다**. |
+| AC-1.3 | MUST | 마켓플레이스 매니페스트의 플러그인의 목록은 **반드시** `dstack`과 `explain-diff`의 2개여**야 한다**. |
 | AC-1.4 | MUST | `claude plugin validate --strict <저장소의 뿌리>`는 **반드시** 통과**해야 한다**. |
 | AC-1.5 | MUST | `claude plugin validate --strict <플러그인의 폴더>`는 플러그인 2개에서 **반드시** 통과**해야 한다**. |
-| AC-1.6 | MUST | 플러그인 `tstack`은 **반드시** 스킬 2개(`t-mode`, `t-reflect`)와 agent 1개(`t-reviewer`)를 제공**해야 한다**. |
+| AC-1.6 | MUST | 플러그인 `dstack`은 **반드시** 스킬 2개(`d-mode`, `d-reflect`)와 agent 1개(`d-reviewer`)를 제공**해야 한다**. |
 | AC-1.7 | MUST | 플러그인 `explain-diff`는 **반드시** 스킬 1개(`explain-diff`)를 제공**해야 한다**. |
-| AC-1.8 | MUST | 사용자가 GitHub의 `tobyilee/tstack`을 마켓플레이스로 등록하면, `tstack@tstack`의 설치와 `explain-diff@tstack`의 설치는 **반드시** 성공**해야 한다**. |
-| AC-1.9 | MUST NOT | 플러그인 `tstack`의 매니페스트는 `dependencies`에 `explain-diff`를 **절대** 넣어**서는 안 된다**. |
+| AC-1.8 | MUST | 사용자가 GitHub의 `ohdowon064/dstack`을 마켓플레이스로 등록하면, `dstack@dstack`의 설치와 `explain-diff@dstack`의 설치는 **반드시** 성공**해야 한다**. |
+| AC-1.9 | MUST NOT | 플러그인 `dstack`의 매니페스트는 `dependencies`에 `explain-diff`를 **절대** 넣어**서는 안 된다**. |
 | AC-1.10 | MUST | 사용자가 저장소의 작업 사본의 경로를 마켓플레이스로 등록하면, 플러그인 2개의 설치는 **반드시** 성공**해야 한다**. |
 
 ## 목표 2. 설치한 사본은 플러그인의 폴더만으로 동작한다
@@ -69,16 +69,16 @@
 |---|---|---|
 | AC-2.1 | MUST NOT | 플러그인의 Markdown 파일의 상대 링크는 플러그인의 폴더의 밖을 **절대** 가리켜**서는 안 된다**. |
 | AC-2.2 | MUST | 플러그인의 Markdown 파일의 상대 링크는 **반드시** 있는 파일이나 있는 폴더를 가리켜**야 한다**. |
-| AC-2.3 | MUST | `tstack-check.py self`는 플러그인 `tstack`의 폴더의 안에서 **반드시** 통과**해야 한다**. |
+| AC-2.3 | MUST | `dstack-check.py self`는 플러그인 `dstack`의 폴더의 안에서 **반드시** 통과**해야 한다**. |
 | AC-2.4 | MUST | 플러그인의 폴더는 **반드시** `README.md`를 가져**야 한다**. |
 | AC-2.5 | MUST | 플러그인의 폴더는 **반드시** `LICENSE`를 가져**야 한다**. |
 | AC-2.6 | MUST | 플러그인 매니페스트의 `license`는 **반드시** `MIT`여**야 한다**. |
-| AC-2.7 | MUST | 플러그인 `tstack`의 폴더는 **반드시** 가이드 `GUIDE.md`를 가져**야 한다**. |
+| AC-2.7 | MUST | 플러그인 `dstack`의 폴더는 **반드시** 가이드 `GUIDE.md`를 가져**야 한다**. |
 | AC-2.8 | MUST NOT | 플러그인의 파일의 설치 명령의 줄은 글자 `trealworld`를 **절대** 가져**서는 안 된다**. |
 | AC-2.9 | MUST | 플러그인 `explain-diff`의 eval 사례 3개는 **반드시** 플러그인의 폴더의 `evals/<사례의 이름>/`에 있어**야 한다**. |
 | AC-2.10 | MUST NOT | 가이드는 글자 `이 프로젝트`를 **절대** 가져**서는 안 된다**. |
-| AC-2.11 | MUST | 가이드와 플러그인 `tstack`의 `README.md`는 설치의 방법으로 각각 **반드시** 설치 명령 2개를 적어**야 한다**: `/plugin marketplace add tobyilee/tstack`, `/plugin install tstack@tstack`. |
-| AC-2.12 | MUST | 가이드와 플러그인 `tstack`의 `README.md`는 로컬의 변경을 바로 적용하는 방법으로 각각 **반드시** `claude --plugin-dir`의 명령을 적어**야 한다**. |
+| AC-2.11 | MUST | 가이드와 플러그인 `dstack`의 `README.md`는 설치의 방법으로 각각 **반드시** 설치 명령 2개를 적어**야 한다**: `/plugin marketplace add ohdowon064/dstack`, `/plugin install dstack@dstack`. |
+| AC-2.12 | MUST | 가이드와 플러그인 `dstack`의 `README.md`는 로컬의 변경을 바로 적용하는 방법으로 각각 **반드시** `claude --plugin-dir`의 명령을 적어**야 한다**. |
 | AC-2.13 | MUST | 플러그인의 파일의 `--plugin-dir`의 명령의 줄은 **반드시** 경로 `plugins/<플러그인의 이름>`을 가져**야 한다**. |
 | AC-2.14 | MUST | 플러그인의 파일에 있는 출처 저장소의 URL은 **반드시** 고정 URL이어**야 한다**. |
 | AC-2.15 | MUST | 플러그인의 Markdown 파일의 `python3`의 명령의 줄의 스크립트의 경로는 **반드시** 저장소의 뿌리에서 있는 파일을 가리켜**야 한다**. |
@@ -86,9 +86,9 @@
 
 AC-2.16과 AC-6.7의 이유: 사용자가 슬래시 명령 2줄을 한 번에 세션에 붙였다. Claude Code는 첫 명령만 실행했다. 둘째 줄은 첫 명령의 인자가 됐다 (확인: 일지 2026-11-21의 스텝 31). GitHub의 복사 단추는 코드 블록 하나를 통째로 복사한다. 그래서 README는 슬래시 명령마다 코드 블록 하나를 쓴다. 셸의 명령(`claude plugin …`)은 이 요구에 들지 않는다. 셸은 여러 줄을 한 줄씩 실행한다.
 
-AC-2.11 ~ AC-2.13의 이유: 출처의 가이드와 README는 두 방법을 적는다. 설치의 방법은 한 줄의 명령(`/plugin install tstack --marketplace tobyilee/trealworld`)이다. 써 보는 방법은 `claude --plugin-dir ./tstack`이다. 옮긴 뒤에는 둘 다 틀린다. 사용자가 정했다: 설치의 방법은 마켓플레이스를 등록하고 플러그인을 설치하는 것이다. `--plugin-dir`는 로컬의 변경을 바로 적용하는 방법으로 남긴다.
+AC-2.11 ~ AC-2.13의 이유: 출처의 가이드와 README는 두 방법을 적는다. 설치의 방법은 한 줄의 명령(`/plugin install dstack --marketplace tobyilee/trealworld`)이다. 써 보는 방법은 `claude --plugin-dir ./dstack`이다. 옮긴 뒤에는 둘 다 틀린다. 사용자가 정했다: 설치의 방법은 마켓플레이스를 등록하고 플러그인을 설치하는 것이다. `--plugin-dir`는 로컬의 변경을 바로 적용하는 방법으로 남긴다.
 
-`claude --plugin-dir <폴더>`는 플러그인을 설치하지 않는다. 그 폴더를 그 자리에서 읽는다 (확인: 이 설계를 쓴 세션이 `--plugin-dir`로 tstack을 올렸다). 그래서 작업 사본에서 고친 파일이 다음 세션에 바로 보인다.
+`claude --plugin-dir <폴더>`는 플러그인을 설치하지 않는다. 그 폴더를 그 자리에서 읽는다 (확인: 이 설계를 쓴 세션이 `--plugin-dir`로 dstack을 올렸다). 그래서 작업 사본에서 고친 파일이 다음 세션에 바로 보인다.
 
 AC-2.10의 이유: 출처의 가이드는 trealworld를 "이 프로젝트"라고 부른다 (7줄). 옮긴 뒤에는 그 말이 이 저장소를 뜻하게 된다. 가이드는 `trealworld`라고 이름으로 부른다.
 
@@ -101,26 +101,26 @@ AC-2.10의 이유: 출처의 가이드는 trealworld를 "이 프로젝트"라고
 | AC-3.3 | MUST | 출처의 기록은 바꾼 파일마다 **반드시** 이유를 적어**야 한다**. |
 | AC-3.4 | MUST | 출처의 기록은 **반드시** 출처 저장소의 URL과 출처 커밋의 전체 해시(16진수 40자)를 적어**야 한다**. |
 
-출처 파일 78개의 구성: tstack 플러그인 34개, explain-diff 스킬 43개, 가이드 1개 (확인: `git ls-tree -r 68fc5e2`).
+출처 파일 78개의 구성: dstack 플러그인 34개, explain-diff 스킬 43개, 가이드 1개 (확인: `git ls-tree -r 68fc5e2`).
 
 ## 목표 4. 알려진 결함 4개를 고친다
 
 | ID | 수준 | 수용 기준 |
 |---|---|---|
-| AC-4.1 | MUST | 스킬 `t-reflect`의 글은 **반드시** "설치한 사본을 고치지 않는다"는 금지의 문장을 가져**야 한다**. |
-| AC-4.2 | MUST | 스킬 `t-reflect`의 글은 수정안을 적용하는 방법으로 **반드시** `claude --plugin-dir`를 적어**야 한다**. |
+| AC-4.1 | MUST | 스킬 `d-reflect`의 글은 **반드시** "설치한 사본을 고치지 않는다"는 금지의 문장을 가져**야 한다**. |
+| AC-4.2 | MUST | 스킬 `d-reflect`의 글은 수정안을 적용하는 방법으로 **반드시** `claude --plugin-dir`를 적어**야 한다**. |
 | AC-4.3 | MUST NOT | 스킬 `explain-diff`의 글은 글자 `the user's house style`을 **절대** 가져**서는 안 된다**. |
-| AC-4.4 | MUST | `tstack-check.py keywords`는 `references/project-rules.md`의 규칙의 블록에서 **반드시** 통과**해야 한다**. |
+| AC-4.4 | MUST | `dstack-check.py keywords`는 `references/project-rules.md`의 규칙의 블록에서 **반드시** 통과**해야 한다**. |
 | AC-4.5 | MUST | principle 12개의 "사례"의 줄은 각각 **반드시** 고정 URL을 1개 이상 가져**야 한다**. |
 
 결함의 내용:
 
 | # | 결함 | 출처의 위치 |
 |---|---|---|
-| 1 | `t-reflect`의 7번 단계는 tstack의 파일을 고친다. 설치한 사본을 고치면 다음 업데이트가 그 수정을 지운다. | `tstack/skills/t-reflect/SKILL.md` 32번 줄 |
+| 1 | `d-reflect`의 7번 단계는 dstack의 파일을 고친다. 설치한 사본을 고치면 다음 업데이트가 그 수정을 지운다. | `dstack/skills/d-reflect/SKILL.md` 32번 줄 |
 | 2 | `explain-diff`의 글이 디자인을 "the user's house style"이라고 부른다. 공개한 뒤의 사용자는 그 "user"가 아니다. | `.claude/skills/explain-diff/SKILL.md` 108번 줄 |
-| 3 | 규칙의 블록의 "쓸 수 있다. (MAY)"가 굵지 않다. `keywords`가 실패한다. | `tstack/skills/t-mode/references/project-rules.md` 20번 줄 |
-| 4 | principle 12개의 "사례"의 줄이 trealworld의 일지의 스텝을 글로만 가리킨다. 공개한 뒤의 사용자는 그 일지를 찾지 못한다. | `tstack/skills/t-mode/principles/`의 12개 파일의 `**사례:**`의 줄 |
+| 3 | 규칙의 블록의 "쓸 수 있다. (MAY)"가 굵지 않다. `keywords`가 실패한다. | `dstack/skills/d-mode/references/project-rules.md` 20번 줄 |
+| 4 | principle 12개의 "사례"의 줄이 trealworld의 일지의 스텝을 글로만 가리킨다. 공개한 뒤의 사용자는 그 일지를 찾지 못한다. | `dstack/skills/d-mode/principles/`의 12개 파일의 `**사례:**`의 줄 |
 
 첫 릴리스의 뒤에 찾은 결함이 1개 더 있다. 위의 결함 4개에 들지 않는다.
 
@@ -149,22 +149,22 @@ AC-4.6의 이유: 틀의 주석 3줄이 디자인을 사용자의 발표 자료�
 | AC-6.3 | MUST | 뿌리의 `README.md`는 **반드시** 머리가 `## English`인 절을 가져**야 한다**. |
 | AC-6.4 | MUST | `## English`의 절은 **반드시** 설치 명령 3개를 적어**야 한다**. |
 | AC-6.5 | MUST | 뿌리의 `README.md`의 한국어의 본문은 **반드시** 설치 명령 3개를 적어**야 한다**. |
-| AC-6.6 | MUST | 뿌리의 `README.md`의 한국어의 본문은 로컬의 변경을 바로 적용하는 방법으로 **반드시** 명령 `claude --plugin-dir ./plugins/tstack`을 적어**야 한다**. |
+| AC-6.6 | MUST | 뿌리의 `README.md`의 한국어의 본문은 로컬의 변경을 바로 적용하는 방법으로 **반드시** 명령 `claude --plugin-dir ./plugins/dstack`을 적어**야 한다**. |
 | AC-6.7 | MUST NOT | 뿌리의 `README.md`의 코드 블록 하나는 슬래시 명령의 줄을 2개 이상 **절대** 가져**서는 안 된다**. |
 
 설치 명령 3개는 아래와 같다. README는 명령마다 코드 블록 하나를 쓴다 (AC-6.7).
 
 ```text
-/plugin marketplace add tobyilee/tstack
-/plugin install tstack@tstack
-/plugin install explain-diff@tstack
+/plugin marketplace add ohdowon064/dstack
+/plugin install dstack@dstack
+/plugin install explain-diff@dstack
 ```
 
 ## 가정
 
 | # | 가정 | 출처 |
 |---|---|---|
-| 1 | 플러그인의 README의 언어는 그 플러그인의 글의 언어를 따른다: `tstack`은 한국어, `explain-diff`는 영어. | AI가 제안 (브레인스토밍의 N6) |
+| 1 | 플러그인의 README의 언어는 그 플러그인의 글의 언어를 따른다: `dstack`은 한국어, `explain-diff`는 영어. | AI가 제안 (브레인스토밍의 N6) |
 | 2 | 설치의 방법은 두 단계의 설치 명령 하나다. 한 줄의 명령(`--marketplace`)은 적지 않는다. 그 명령의 최소 버전(`2.1.275`)은 subagent의 보고에만 있다. 내가 확인하지 않았다. `--plugin-dir`는 설치의 방법이 아니다. 로컬의 변경을 적용하는 방법이다. | 사용자가 결정 (2026-11-20). 처음에는 AI가 제안했다 (브레인스토밍의 N8). |
 | 3 | 저장소는 첫 push에서 공개한다. | AI가 제안 (브레인스토밍의 N7) |
 
@@ -203,27 +203,27 @@ AC-4.6의 이유: 틀의 주석 3줄이 디자인을 사용자의 발표 자료�
 
 | # | 플러그인 | 파일 | 바꾸는 것 | 이유 |
 |---|---|---|---|---|
-| 1 | `tstack` | `.claude-plugin/plugin.json` | `version`, `license` | ADR-0003, AC-2.6 |
-| 2 | `tstack` | `README.md` | 설치 명령, `--plugin-dir`의 경로, 가이드의 링크 | AC-2.1, AC-2.8, AC-2.11 ~ AC-2.13 |
-| 3 | `tstack` | `GUIDE.md` (출처: `tstack-guide.md`) | 1절의 설치 명령과 `--plugin-dir`의 경로, 11절의 파일의 지도, 상대 링크 8개, "이 프로젝트"의 7줄. `like-pstack.md`의 링크는 고정 URL로 쓴다 | AC-2.1, AC-2.2, AC-2.8, AC-2.10 ~ AC-2.15 |
-| 4 | `tstack` | `skills/t-reflect/SKILL.md` | 7번 단계 | AC-4.1, AC-4.2 |
-| 5 | `tstack` | `skills/t-mode/references/project-rules.md` | 규칙의 블록의 굵은 글씨 | AC-4.4 |
+| 1 | `dstack` | `.claude-plugin/plugin.json` | `version`, `license` | ADR-0003, AC-2.6 |
+| 2 | `dstack` | `README.md` | 설치 명령, `--plugin-dir`의 경로, 가이드의 링크 | AC-2.1, AC-2.8, AC-2.11 ~ AC-2.13 |
+| 3 | `dstack` | `GUIDE.md` (출처: `dstack-guide.md`) | 1절의 설치 명령과 `--plugin-dir`의 경로, 11절의 파일의 지도, 상대 링크 8개, "이 프로젝트"의 7줄. `like-pstack.md`의 링크는 고정 URL로 쓴다 | AC-2.1, AC-2.2, AC-2.8, AC-2.10 ~ AC-2.15 |
+| 4 | `dstack` | `skills/d-reflect/SKILL.md` | 7번 단계 | AC-4.1, AC-4.2 |
+| 5 | `dstack` | `skills/d-mode/references/project-rules.md` | 규칙의 블록의 굵은 글씨 | AC-4.4 |
 | 6 | `explain-diff` | `skills/explain-diff/SKILL.md` | "the user's house style"의 말 | AC-4.3 |
-| 7 ~ 18 | `tstack` | `skills/t-mode/principles/`의 12개 파일 | "사례"의 줄에 고정 URL | AC-4.5, AC-2.14 |
+| 7 ~ 18 | `dstack` | `skills/d-mode/principles/`의 12개 파일 | "사례"의 줄에 고정 URL | AC-4.5, AC-2.14 |
 | 19 | `explain-diff` | `skills/explain-diff/assets/template.html` | 주석 3줄의 발표 자료의 이름. CSS는 바꾸지 않는다 | AC-4.6 |
 
 2번의 `README.md`는 AC-2.16으로도 바꿨다: 설치 명령의 코드 블록을 나눴다.
 
 ### 경로만 바꾼 파일
 
-- `tstack/` 아래의 34개 → `plugins/tstack/` 아래. 위의 표의 16개를 뺀 18개는 내용이 같다.
+- `dstack/` 아래의 34개 → `plugins/dstack/` 아래. 위의 표의 16개를 뺀 18개는 내용이 같다.
 - `.claude/skills/explain-diff/evals/` 아래의 40개 → `plugins/explain-diff/evals/` 아래. 내용이 같다.
 - `.claude/skills/explain-diff/`의 나머지 3개 → `plugins/explain-diff/skills/explain-diff/` 아래. 위의 표의 2개를 뺀 1개는 내용이 같다.
 
 ### 새 파일
 
 - 저장소의 뿌리: `.claude-plugin/marketplace.json`, `README.md`, `LICENSE`, 출처의 기록.
-- `plugins/tstack/`: `LICENSE`.
+- `plugins/dstack/`: `LICENSE`.
 - `plugins/explain-diff/`: `.claude-plugin/plugin.json`, `README.md`, `LICENSE`.
 
 ## 근거
@@ -233,13 +233,13 @@ AC-4.6의 이유: 틀의 주석 3줄이 디자인을 사용자의 발표 자료�
 | # | 사실 | 방법 |
 |---|---|---|
 | E1 | `claude plugin validate`는 로그인이 없는 설정 폴더에서 돈다. | 빈 `CLAUDE_CONFIG_DIR`에서 실행했다. 끝의 코드 0. |
-| E2 | GitHub의 마켓플레이스에서 설치한 사본은 플러그인의 폴더의 파일만 가진다. | 빈 `CLAUDE_CONFIG_DIR`에서 `tobyilee/trealworld`의 `tstack`을 설치했다. 사본의 파일의 목록이 `git ls-files tstack`과 같다 (34개). 플러그인의 밖의 파일은 0개다. |
+| E2 | GitHub의 마켓플레이스에서 설치한 사본은 플러그인의 폴더의 파일만 가진다. | 빈 `CLAUDE_CONFIG_DIR`에서 `tobyilee/trealworld`의 `dstack`을 설치했다. 사본의 파일의 목록이 `git ls-files dstack`과 같다 (34개). 플러그인의 밖의 파일은 0개다. |
 | E3 | `CLAUDE_CONFIG_DIR`는 설치를 격리한다. | 실험의 뒤에 사용자의 `known_marketplaces.json`에 `trealworld`가 없다. |
 | E4 | 로컬 경로의 마켓플레이스는 플러그인을 복사하지 않고 그 자리에서 읽는다. | `claude plugin list`가 `Read from: <경로>`를 냈다. |
-| E5 | `claude plugin validate --strict`는 지금의 tstack 플러그인과 trealworld의 마켓플레이스 매니페스트를 통과시킨다. | 실행했다. 끝의 코드 0. |
+| E5 | `claude plugin validate --strict`는 지금의 dstack 플러그인과 trealworld의 마켓플레이스 매니페스트를 통과시킨다. | 실행했다. 끝의 코드 0. |
 | E6 | `file://`의 git URL은 마켓플레이스의 출처로 받지 않는다. | `Invalid marketplace source format`. |
 | E7 | `claude plugin eval`에는 실행하지 않고 사례만 나열하는 옵션이 없다. | `claude plugin eval --help`를 읽었다. |
-| E8 | 설치한 사본의 안에서 `tstack-check.py self`가 통과한다. | E2의 사본에서 실행했다. |
+| E8 | 설치한 사본의 안에서 `dstack-check.py self`가 통과한다. | E2의 사본에서 실행했다. |
 
 ### 수용 기준의 출처
 

@@ -10,7 +10,7 @@
 4. 수용 기준과 규칙에 ID를 붙인다 (`principles/trace-by-id.md`). plan의 "검증할 내용"은 ID를 가리킨다. plan에 코드와 ERD를 넣지 않는다.
 5. 사용자가 정한 것은 "승인"으로, AI가 정한 것은 "제안"으로 적는다 (`principles/mark-the-source.md`).
 6. 경계의 입력을 문서에 넣어 본다: "이 요청이 오면 문서는 무엇이라고 답하는가". 단위가 다른 숫자, 두 문서가 다르게 말하는 것, 테스트할 방법이 없는 요구를 찾는다.
-7. `scripts/tstack-check.py trace --no-tests`와 `scripts/tstack-check.py keywords`를 돌린다. 다시 쓴 문서면 ID의 개수를 1번의 기준과 비교한다.
+7. `scripts/dstack-check.py trace --no-tests`와 `scripts/dstack-check.py keywords`를 돌린다. 다시 쓴 문서면 ID의 개수를 1번의 기준과 비교한다.
 8. **마무리**를 한다 (`wrap-up.md`).
 
 **보고:** 문서의 목록, ID의 수, 사용자가 정한 것, AI가 제안한 것(영향이 큰 것을 따로), 검사의 출력, 경계의 입력이 찾은 빈틈, 다시 쓰면서 뜻이 좁아진 곳.

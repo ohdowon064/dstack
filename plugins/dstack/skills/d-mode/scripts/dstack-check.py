@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""tstack의 검사. 글로 쓴 규칙을 실행할 수 있는 검사로 바꾼 것이다.
+"""dstack의 검사. 글로 쓴 규칙을 실행할 수 있는 검사로 바꾼 것이다.
 
   trace     spec과 domain의 ID가 plan과 테스트의 이름에 모두 있는가
   keywords  문서의 RFC 2119 키워드가 규칙대로 쓰였는가
   journal   오늘의 일지가 이 변경과 함께 바뀌었는가
-  self      t-mode의 색인과 파일이 맞는가
+  self      d-mode의 색인과 파일이 맞는가
 
 끝의 코드: 0은 통과, 1은 실패, 2는 검사할 수 없음(미확정).
 표준 라이브러리만 쓴다.

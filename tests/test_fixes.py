@@ -13,23 +13,25 @@ import support
 import provenance  # scripts/provenance.py
 
 ROOT = support.ROOT
-TSTACK = ROOT / "plugins" / "tstack"
-CHECK = TSTACK / "skills" / "t-mode" / "scripts" / "tstack-check.py"
-REFLECT = TSTACK / "skills" / "t-reflect" / "SKILL.md"
-RULES = TSTACK / "skills" / "t-mode" / "references" / "project-rules.md"
-PRINCIPLES = TSTACK / "skills" / "t-mode" / "principles"
+DSTACK = ROOT / "plugins" / "dstack"
+CHECK = DSTACK / "skills" / "d-mode" / "scripts" / "dstack-check.py"
+REFLECT = DSTACK / "skills" / "d-reflect" / "SKILL.md"
+RULES = DSTACK / "skills" / "d-mode" / "references" / "project-rules.md"
+PRINCIPLES = DSTACK / "skills" / "d-mode" / "principles"
 EXPLAIN = ROOT / "plugins" / "explain-diff" / "skills" / "explain-diff" / "SKILL.md"
 TEMPLATE = ROOT / "plugins" / "explain-diff" / "skills" / "explain-diff" / "assets" / "template.html"
 PINNED = support.SOURCE_REPOSITORY + "/blob/" + support.SOURCE_COMMIT + "/"
 CHANGED_SEVEN = [
     "plugins/explain-diff/skills/explain-diff/SKILL.md",
     "plugins/explain-diff/skills/explain-diff/assets/template.html",
-    "plugins/tstack/.claude-plugin/plugin.json",
-    "plugins/tstack/GUIDE.md",
-    "plugins/tstack/README.md",
-    "plugins/tstack/skills/t-mode/references/project-rules.md",
-    "plugins/tstack/skills/t-reflect/SKILL.md",
+    "plugins/dstack/.claude-plugin/plugin.json",
+    "plugins/dstack/GUIDE.md",
+    "plugins/dstack/README.md",
+    "plugins/dstack/skills/d-mode/references/project-rules.md",
+    "plugins/dstack/skills/d-reflect/SKILL.md",
 ]
+# 이름의 변경(tstack → dstack)만으로 바뀐 파일의 `changed`. Spec 01의 표의 19개에 들지 않는다.
+RENAME_ONLY = "이름을 tstack에서 dstack으로 바꿨다 (스킬 d-mode, d-reflect, agent d-reviewer, 스크립트 dstack-check.py)."
 
 
 def run_check(*args):
@@ -39,18 +41,18 @@ def run_check(*args):
 class SelfCheck(unittest.TestCase):
     def test_ac2_3_self_check_passes_inside_the_plugin_folder(self):
         result = run_check("self")
-        self.assertEqual(0, result.returncode, "AC-2.3: tstack-check.py self가 통과해야 한다: %s" % result.stdout.strip())
+        self.assertEqual(0, result.returncode, "AC-2.3: dstack-check.py self가 통과해야 한다: %s" % result.stdout.strip())
 
 
 class Reflect(unittest.TestCase):
     def test_ac4_1_reflect_forbids_editing_the_installed_copy(self):
         lines = [line for line in REFLECT.read_text(encoding="utf-8").splitlines() if "설치한 사본을 고치지 않는다" in line]
-        self.assertTrue(lines, "AC-4.1: t-reflect의 글에 '설치한 사본을 고치지 않는다'는 금지의 문장이 없다")
+        self.assertTrue(lines, "AC-4.1: d-reflect의 글에 '설치한 사본을 고치지 않는다'는 금지의 문장이 없다")
 
     def test_ac4_2_reflect_gives_the_plugin_dir_command(self):
         self.assertIn(
             support.PLUGIN_DIR_COMMAND, REFLECT.read_text(encoding="utf-8"),
-            "AC-4.2: t-reflect의 글에 수정안을 적용하는 방법(`--plugin-dir`의 명령)이 없다",
+            "AC-4.2: d-reflect의 글에 수정안을 적용하는 방법(`--plugin-dir`의 명령)이 없다",
         )
 
 
@@ -77,7 +79,7 @@ class ProjectRules(unittest.TestCase):
             result = run_check("keywords", str(target))
         self.assertEqual(
             0, result.returncode,
-            "AC-4.4: 규칙의 블록이 tstack-check.py keywords를 통과해야 한다: %s" % result.stdout.strip(),
+            "AC-4.4: 규칙의 블록이 dstack-check.py keywords를 통과해야 한다: %s" % result.stdout.strip(),
         )
 
     def test_ac4_4_code_block_reader_takes_the_first_block(self):
@@ -99,10 +101,10 @@ class PrincipleCases(unittest.TestCase):
 
 class ChangedFiles(unittest.TestCase):
     def test_adr0002_7_changed_entries_are_the_nineteen_files_of_the_spec(self):
-        expected = sorted(CHANGED_SEVEN + ["plugins/tstack/skills/t-mode/principles/" + p.name for p in PRINCIPLES.glob("*.md")])
+        expected = sorted(CHANGED_SEVEN + ["plugins/dstack/skills/d-mode/principles/" + p.name for p in PRINCIPLES.glob("*.md")])
         self.assertEqual(19, len(expected), "ADR-0002 규칙 7: Spec 01의 바꾼 파일의 표는 19개다")
         record = provenance.load(ROOT)
-        changed = sorted(entry["to"] for entry in record["files"] if entry["changed"] is not None)
+        changed = sorted(entry["to"] for entry in record["files"] if entry["changed"] not in (None, RENAME_ONLY))
         self.assertEqual(
             expected, changed,
             "ADR-0002 규칙 7: 출처의 기록의 바꾼 파일이 Spec 01의 표의 19개와 같아야 한다 (지금 %d개)" % len(changed),

@@ -20,8 +20,8 @@ def good_record():
     return {
         "source": {"repository": "https://github.com/tobyilee/trealworld", "commit": COMMIT},
         "files": [
-            {"from": "tstack/README.md", "to": "plugins/tstack/README.md", "blob": "a" * 40, "changed": None},
-            {"from": "tstack-guide.md", "to": "plugins/tstack/GUIDE.md", "blob": "b" * 40, "changed": "설치의 절을 고쳤다"},
+            {"from": "tstack/README.md", "to": "plugins/dstack/README.md", "blob": "a" * 40, "changed": None},
+            {"from": "tstack-guide.md", "to": "plugins/dstack/GUIDE.md", "blob": "b" * 40, "changed": "설치의 절을 고쳤다"},
         ],
     }
 
@@ -63,7 +63,7 @@ class Ac3_1AllSourceFilesListed(unittest.TestCase):
         twice = good_record()
         twice["files"].append(copy.deepcopy(twice["files"][0]))
         self.assertEqual(
-            ["AC-3.1: from이 두 번 나온다: tstack/README.md", "AC-3.1: to가 두 번 나온다: plugins/tstack/README.md"],
+            ["AC-3.1: from이 두 번 나온다: tstack/README.md", "AC-3.1: to가 두 번 나온다: plugins/dstack/README.md"],
             provenance.listing_problems(twice, expected=3),
             "AC-3.1: 검사가 같은 출처 파일과 같은 자리를 두 번 쓴 것을 찾아야 한다",
         )
@@ -80,7 +80,7 @@ class Ac3_3ChangedFilesHaveAReason(unittest.TestCase):
             record = good_record()
             record["files"][1]["changed"] = bad
             self.assertEqual(
-                ["AC-3.3: 바꾼 이유가 글이 아니거나 비어 있다: plugins/tstack/GUIDE.md"],
+                ["AC-3.3: 바꾼 이유가 글이 아니거나 비어 있다: plugins/dstack/GUIDE.md"],
                 provenance.reason_problems(record),
                 "AC-3.3: 검사가 이유가 %r 인 항목을 찾아야 한다" % (bad,),
             )

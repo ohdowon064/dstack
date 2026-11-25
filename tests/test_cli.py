@@ -13,7 +13,7 @@ import claude_cli
 import support
 
 ROOT = support.ROOT
-PLUGINS = ("tstack", "explain-diff")
+PLUGINS = ("dstack", "explain-diff")
 
 
 def user_plugin_files():
@@ -54,7 +54,7 @@ class LocalInstall(unittest.TestCase):
         with tempfile.TemporaryDirectory() as config:
             cls.results = {"add": claude_cli.run_claude(["plugin", "marketplace", "add", str(ROOT)], config)}
             for name in PLUGINS:
-                cls.results[name] = claude_cli.run_claude(["plugin", "install", "%s@tstack" % name], config)
+                cls.results[name] = claude_cli.run_claude(["plugin", "install", "%s@dstack" % name], config)
             cls.results["list"] = claude_cli.run_claude(["plugin", "list"], config)
         cls.after = user_plugin_files()
 
@@ -67,7 +67,7 @@ class LocalInstall(unittest.TestCase):
             self.assertEqual(0, result.returncode, "AC-1.10: 로컬 경로의 마켓플레이스에서 '%s'가 성공해야 한다:\n%s" % (step, (result.stdout + result.stderr)[-600:]))
         listed = self.results["list"].stdout
         for name in PLUGINS:
-            self.assertIn("%s@tstack" % name, listed, "AC-1.10: 설치한 뒤의 목록에 %s@tstack이 있어야 한다" % name)
+            self.assertIn("%s@dstack" % name, listed, "AC-1.10: 설치한 뒤의 목록에 %s@dstack이 있어야 한다" % name)
 
     def test_adr0004_6_install_does_not_touch_the_user_config_folder(self):
         self.assertEqual(self.before, self.after, "ADR-0004 규칙 6: 검사의 뒤에 사용자의 설정 폴더의 플러그인의 기록이 바뀌었다")

@@ -264,213 +264,213 @@
     },
     {
       "from": "tstack-guide.md",
-      "to": "plugins/tstack/GUIDE.md",
+      "to": "plugins/dstack/GUIDE.md",
       "blob": "b2482c1fff8b969352b12dbba74af9c5bf70cf76",
-      "changed": "1절의 설치 명령과 `--plugin-dir`의 경로 (AC-2.8, AC-2.11 ~ AC-2.13). 11절의 파일의 지도. 상대 링크 8개 (AC-2.2). \"이 프로젝트\"의 7줄 (AC-2.10). `like-pstack.md`의 링크를 고정 URL로 (AC-2.14). 0.2.1: 7절의 검사 스크립트의 명령 2줄의 경로 (AC-2.15). 1절의 지금은 틀린 문장 2개."
+      "changed": "1절의 설치 명령과 `--plugin-dir`의 경로 (AC-2.8, AC-2.11 ~ AC-2.13). 11절의 파일의 지도. 상대 링크 8개 (AC-2.2). \"이 프로젝트\"의 7줄 (AC-2.10). `like-pstack.md`의 링크를 고정 URL로 (AC-2.14). 0.2.1: 7절의 검사 스크립트의 명령 2줄의 경로 (AC-2.15). 1절의 지금은 틀린 문장 2개. 이름을 tstack에서 dstack으로 바꿨다 (스킬 d-mode, d-reflect, agent d-reviewer, 스크립트 dstack-check.py)."
     },
     {
       "from": "tstack/.claude-plugin/plugin.json",
-      "to": "plugins/tstack/.claude-plugin/plugin.json",
+      "to": "plugins/dstack/.claude-plugin/plugin.json",
       "blob": "5735c9d3d18c1371a841e130d27c46e21b0df122",
-      "changed": "version을 0.2.0으로 올렸다 (ADR-0003). license를 더했다 (AC-2.6). 0.2.1로 올렸다 (가이드의 수정). 0.2.2로 올렸다 (README의 설치 명령의 코드 블록, AC-2.16)."
+      "changed": "version을 0.2.0으로 올렸다 (ADR-0003). license를 더했다 (AC-2.6). 0.2.1로 올렸다 (가이드의 수정). 0.2.2로 올렸다 (README의 설치 명령의 코드 블록, AC-2.16). 이름을 tstack에서 dstack으로 바꿨다 (스킬 d-mode, d-reflect, agent d-reviewer, 스크립트 dstack-check.py)."
     },
     {
       "from": "tstack/README.md",
-      "to": "plugins/tstack/README.md",
+      "to": "plugins/dstack/README.md",
       "blob": "a4e983339fd1f87d85420b67e46c264e3bf5ab0e",
-      "changed": "설치 명령을 이 마켓플레이스의 두 단계의 명령으로 바꿨다 (AC-2.8, AC-2.11). `--plugin-dir`의 경로를 고쳤다 (AC-2.12, AC-2.13). 가이드의 링크를 플러그인의 안으로 바꿨다 (AC-2.1). 설치 명령의 코드 블록을 명령마다 나눴다 (AC-2.16)."
+      "changed": "설치 명령을 이 마켓플레이스의 두 단계의 명령으로 바꿨다 (AC-2.8, AC-2.11). `--plugin-dir`의 경로를 고쳤다 (AC-2.12, AC-2.13). 가이드의 링크를 플러그인의 안으로 바꿨다 (AC-2.1). 설치 명령의 코드 블록을 명령마다 나눴다 (AC-2.16). 이름을 tstack에서 dstack으로 바꿨다 (스킬 d-mode, d-reflect, agent d-reviewer, 스크립트 dstack-check.py)."
     },
     {
       "from": "tstack/agents/t-reviewer.md",
-      "to": "plugins/tstack/agents/t-reviewer.md",
+      "to": "plugins/dstack/agents/d-reviewer.md",
       "blob": "982355011ab121d6dd365a29652e4e714868d518",
-      "changed": null
+      "changed": "이름을 tstack에서 dstack으로 바꿨다 (스킬 d-mode, d-reflect, agent d-reviewer, 스크립트 dstack-check.py)."
     },
     {
       "from": "tstack/skills/t-mode/SKILL.md",
-      "to": "plugins/tstack/skills/t-mode/SKILL.md",
+      "to": "plugins/dstack/skills/d-mode/SKILL.md",
       "blob": "0b4337420931457287fa5f9107d8e4058e9478fd",
-      "changed": null
+      "changed": "이름을 tstack에서 dstack으로 바꿨다 (스킬 d-mode, d-reflect, agent d-reviewer, 스크립트 dstack-check.py)."
     },
     {
       "from": "tstack/skills/t-mode/playbooks/conformance.md",
-      "to": "plugins/tstack/skills/t-mode/playbooks/conformance.md",
+      "to": "plugins/dstack/skills/d-mode/playbooks/conformance.md",
       "blob": "e4312aaf780266af97656e13d4398c88b09c27ff",
-      "changed": null
+      "changed": "이름을 tstack에서 dstack으로 바꿨다 (스킬 d-mode, d-reflect, agent d-reviewer, 스크립트 dstack-check.py)."
     },
     {
       "from": "tstack/skills/t-mode/playbooks/decisions.md",
-      "to": "plugins/tstack/skills/t-mode/playbooks/decisions.md",
+      "to": "plugins/dstack/skills/d-mode/playbooks/decisions.md",
       "blob": "368cf66d847489a789248d1c796c6a73979d2a48",
       "changed": null
     },
     {
       "from": "tstack/skills/t-mode/playbooks/design-docs.md",
-      "to": "plugins/tstack/skills/t-mode/playbooks/design-docs.md",
+      "to": "plugins/dstack/skills/d-mode/playbooks/design-docs.md",
       "blob": "5e1f99268b4eb48c6762c6ef1ebda23e46932510",
-      "changed": null
+      "changed": "이름을 tstack에서 dstack으로 바꿨다 (스킬 d-mode, d-reflect, agent d-reviewer, 스크립트 dstack-check.py)."
     },
     {
       "from": "tstack/skills/t-mode/playbooks/figure-it-out.md",
-      "to": "plugins/tstack/skills/t-mode/playbooks/figure-it-out.md",
+      "to": "plugins/dstack/skills/d-mode/playbooks/figure-it-out.md",
       "blob": "c8c6de3db90af55cfb40c406b75fff8d8ba75b0e",
       "changed": null
     },
     {
       "from": "tstack/skills/t-mode/playbooks/fix.md",
-      "to": "plugins/tstack/skills/t-mode/playbooks/fix.md",
+      "to": "plugins/dstack/skills/d-mode/playbooks/fix.md",
       "blob": "41144caea5f2b97f4ce0fddcd712a0a336c01feb",
       "changed": null
     },
     {
       "from": "tstack/skills/t-mode/playbooks/kickoff.md",
-      "to": "plugins/tstack/skills/t-mode/playbooks/kickoff.md",
+      "to": "plugins/dstack/skills/d-mode/playbooks/kickoff.md",
       "blob": "8a7908ff9f35c844bc21fd90823b483a9f3b6f83",
       "changed": null
     },
     {
       "from": "tstack/skills/t-mode/playbooks/plan-task.md",
-      "to": "plugins/tstack/skills/t-mode/playbooks/plan-task.md",
+      "to": "plugins/dstack/skills/d-mode/playbooks/plan-task.md",
       "blob": "f9a7ccea3ce1e2aa71abf22bbe069a7d0bdd7cd6",
-      "changed": null
+      "changed": "이름을 tstack에서 dstack으로 바꿨다 (스킬 d-mode, d-reflect, agent d-reviewer, 스크립트 dstack-check.py)."
     },
     {
       "from": "tstack/skills/t-mode/playbooks/review.md",
-      "to": "plugins/tstack/skills/t-mode/playbooks/review.md",
+      "to": "plugins/dstack/skills/d-mode/playbooks/review.md",
       "blob": "bb44205c663d6c41f4154e65ff95c1dcbc5a9f0d",
-      "changed": null
+      "changed": "이름을 tstack에서 dstack으로 바꿨다 (스킬 d-mode, d-reflect, agent d-reviewer, 스크립트 dstack-check.py)."
     },
     {
       "from": "tstack/skills/t-mode/playbooks/status.md",
-      "to": "plugins/tstack/skills/t-mode/playbooks/status.md",
+      "to": "plugins/dstack/skills/d-mode/playbooks/status.md",
       "blob": "273164a61a13d9094b4c3b63523f370435feb120",
-      "changed": null
+      "changed": "이름을 tstack에서 dstack으로 바꿨다 (스킬 d-mode, d-reflect, agent d-reviewer, 스크립트 dstack-check.py)."
     },
     {
       "from": "tstack/skills/t-mode/playbooks/wrap-up.md",
-      "to": "plugins/tstack/skills/t-mode/playbooks/wrap-up.md",
+      "to": "plugins/dstack/skills/d-mode/playbooks/wrap-up.md",
       "blob": "0646097fcf318f6ccdc2dac515da6338dbadf695",
-      "changed": null
+      "changed": "이름을 tstack에서 dstack으로 바꿨다 (스킬 d-mode, d-reflect, agent d-reviewer, 스크립트 dstack-check.py)."
     },
     {
       "from": "tstack/skills/t-mode/principles/assert-the-reason.md",
-      "to": "plugins/tstack/skills/t-mode/principles/assert-the-reason.md",
+      "to": "plugins/dstack/skills/d-mode/principles/assert-the-reason.md",
       "blob": "4126f0207a4abc0ca5231777b8819a1719e9ad09",
       "changed": "\"사례\"의 줄에 출처 커밋의 일지의 고정 URL을 붙였다 (AC-4.5)."
     },
     {
       "from": "tstack/skills/t-mode/principles/conclusions-and-process.md",
-      "to": "plugins/tstack/skills/t-mode/principles/conclusions-and-process.md",
+      "to": "plugins/dstack/skills/d-mode/principles/conclusions-and-process.md",
       "blob": "b9fe3c1b99d7b003e41cfd4f395fe7167404e642",
-      "changed": "\"사례\"의 줄에 출처 커밋의 일지의 고정 URL을 붙였다 (AC-4.5)."
+      "changed": "\"사례\"의 줄에 출처 커밋의 일지의 고정 URL을 붙였다 (AC-4.5). 이름을 tstack에서 dstack으로 바꿨다 (스킬 d-mode, d-reflect, agent d-reviewer, 스크립트 dstack-check.py)."
     },
     {
       "from": "tstack/skills/t-mode/principles/encode-in-checks.md",
-      "to": "plugins/tstack/skills/t-mode/principles/encode-in-checks.md",
+      "to": "plugins/dstack/skills/d-mode/principles/encode-in-checks.md",
       "blob": "979d0e838b6c94749649d72251f87b1a56769023",
       "changed": "\"사례\"의 줄에 출처 커밋의 일지의 고정 URL을 붙였다 (AC-4.5)."
     },
     {
       "from": "tstack/skills/t-mode/principles/fix-the-cause.md",
-      "to": "plugins/tstack/skills/t-mode/principles/fix-the-cause.md",
+      "to": "plugins/dstack/skills/d-mode/principles/fix-the-cause.md",
       "blob": "649410840626c9833863fd1c3ff196315dc2abf0",
       "changed": "\"사례\"의 줄에 출처 커밋의 일지의 고정 URL을 붙였다 (AC-4.5)."
     },
     {
       "from": "tstack/skills/t-mode/principles/label-the-claim.md",
-      "to": "plugins/tstack/skills/t-mode/principles/label-the-claim.md",
+      "to": "plugins/dstack/skills/d-mode/principles/label-the-claim.md",
       "blob": "8d4c70b6c90f26620a03bcf8246503189be3b93d",
       "changed": "\"사례\"의 줄에 출처 커밋의 일지의 고정 URL을 붙였다 (AC-4.5)."
     },
     {
       "from": "tstack/skills/t-mode/principles/mark-the-source.md",
-      "to": "plugins/tstack/skills/t-mode/principles/mark-the-source.md",
+      "to": "plugins/dstack/skills/d-mode/principles/mark-the-source.md",
       "blob": "7e925b37991a7b4fa15bcc637ba1ed83ddc3668b",
       "changed": "\"사례\"의 줄에 출처 커밋의 일지의 고정 URL을 붙였다 (AC-4.5)."
     },
     {
       "from": "tstack/skills/t-mode/principles/real-surface.md",
-      "to": "plugins/tstack/skills/t-mode/principles/real-surface.md",
+      "to": "plugins/dstack/skills/d-mode/principles/real-surface.md",
       "blob": "e18bdf82819b202e0f19a0fc0b3950eafe20da00",
       "changed": "\"사례\"의 줄에 출처 커밋의 일지의 고정 URL을 붙였다 (AC-4.5)."
     },
     {
       "from": "tstack/skills/t-mode/principles/rules-as-written.md",
-      "to": "plugins/tstack/skills/t-mode/principles/rules-as-written.md",
+      "to": "plugins/dstack/skills/d-mode/principles/rules-as-written.md",
       "blob": "fa595d5fe44964e113294d711a0fc76912a65eb2",
       "changed": "\"사례\"의 줄에 출처 커밋의 일지의 고정 URL을 붙였다 (AC-4.5)."
     },
     {
       "from": "tstack/skills/t-mode/principles/scope-of-the-step.md",
-      "to": "plugins/tstack/skills/t-mode/principles/scope-of-the-step.md",
+      "to": "plugins/dstack/skills/d-mode/principles/scope-of-the-step.md",
       "blob": "253311889797c62f159a9364177519d2164e83e9",
       "changed": "\"사례\"의 줄에 출처 커밋의 일지의 고정 URL을 붙였다 (AC-4.5)."
     },
     {
       "from": "tstack/skills/t-mode/principles/see-it-fail.md",
-      "to": "plugins/tstack/skills/t-mode/principles/see-it-fail.md",
+      "to": "plugins/dstack/skills/d-mode/principles/see-it-fail.md",
       "blob": "e47baa0d921af80986450b5116ec9a8d8f10897f",
       "changed": "\"사례\"의 줄에 출처 커밋의 일지의 고정 URL을 붙였다 (AC-4.5)."
     },
     {
       "from": "tstack/skills/t-mode/principles/trace-by-id.md",
-      "to": "plugins/tstack/skills/t-mode/principles/trace-by-id.md",
+      "to": "plugins/dstack/skills/d-mode/principles/trace-by-id.md",
       "blob": "0a39d50e5d32904715a6d334854fae20087b176c",
-      "changed": "\"사례\"의 줄에 출처 커밋의 일지의 고정 URL을 붙였다 (AC-4.5)."
+      "changed": "\"사례\"의 줄에 출처 커밋의 일지의 고정 URL을 붙였다 (AC-4.5). 이름을 tstack에서 dstack으로 바꿨다 (스킬 d-mode, d-reflect, agent d-reviewer, 스크립트 dstack-check.py)."
     },
     {
       "from": "tstack/skills/t-mode/principles/user-drives-the-pace.md",
-      "to": "plugins/tstack/skills/t-mode/principles/user-drives-the-pace.md",
+      "to": "plugins/dstack/skills/d-mode/principles/user-drives-the-pace.md",
       "blob": "4c87c83c2558a0c6688689b68146566afbc5cc8c",
       "changed": "\"사례\"의 줄에 출처 커밋의 일지의 고정 URL을 붙였다 (AC-4.5)."
     },
     {
       "from": "tstack/skills/t-mode/references/doc-style.md",
-      "to": "plugins/tstack/skills/t-mode/references/doc-style.md",
+      "to": "plugins/dstack/skills/d-mode/references/doc-style.md",
       "blob": "188b6113ee3495e4c4f8fe694459fc8c24a09609",
-      "changed": null
+      "changed": "이름을 tstack에서 dstack으로 바꿨다 (스킬 d-mode, d-reflect, agent d-reviewer, 스크립트 dstack-check.py)."
     },
     {
       "from": "tstack/skills/t-mode/references/doc-templates.md",
-      "to": "plugins/tstack/skills/t-mode/references/doc-templates.md",
+      "to": "plugins/dstack/skills/d-mode/references/doc-templates.md",
       "blob": "cbbe674cfa96cd7dc7d64637ca4d491f748758ce",
       "changed": null
     },
     {
       "from": "tstack/skills/t-mode/references/journal-format.md",
-      "to": "plugins/tstack/skills/t-mode/references/journal-format.md",
+      "to": "plugins/dstack/skills/d-mode/references/journal-format.md",
       "blob": "b2f263062da701741a96c3e8eae6a78102c3e44f",
       "changed": null
     },
     {
       "from": "tstack/skills/t-mode/references/project-rules.md",
-      "to": "plugins/tstack/skills/t-mode/references/project-rules.md",
+      "to": "plugins/dstack/skills/d-mode/references/project-rules.md",
       "blob": "53c0b03860ed1a084ebe0f0c0bc432c77c90a565",
       "changed": "규칙의 블록의 MAY의 키워드를 굵게 썼다 (AC-4.4)."
     },
     {
       "from": "tstack/skills/t-mode/references/report-template.md",
-      "to": "plugins/tstack/skills/t-mode/references/report-template.md",
+      "to": "plugins/dstack/skills/d-mode/references/report-template.md",
       "blob": "bd2744577c28e3447aa5a16b014716fb22b2564e",
       "changed": null
     },
     {
       "from": "tstack/skills/t-mode/references/review-memo.md",
-      "to": "plugins/tstack/skills/t-mode/references/review-memo.md",
+      "to": "plugins/dstack/skills/d-mode/references/review-memo.md",
       "blob": "e60565068e164463022d964c56642138a7fbe342",
       "changed": null
     },
     {
       "from": "tstack/skills/t-mode/scripts/tstack-check.py",
-      "to": "plugins/tstack/skills/t-mode/scripts/tstack-check.py",
+      "to": "plugins/dstack/skills/d-mode/scripts/dstack-check.py",
       "blob": "8ef3af282aa7f556a3013edf6ba9b219b66a4acc",
-      "changed": null
+      "changed": "이름을 tstack에서 dstack으로 바꿨다 (스킬 d-mode, d-reflect, agent d-reviewer, 스크립트 dstack-check.py)."
     },
     {
       "from": "tstack/skills/t-reflect/SKILL.md",
-      "to": "plugins/tstack/skills/t-reflect/SKILL.md",
+      "to": "plugins/dstack/skills/d-reflect/SKILL.md",
       "blob": "cd5ed24ca1ee7d5582fdab19a065b2b4b5136d45",
-      "changed": "7번 단계: 설치한 사본을 고치지 않는다. 수정안을 작업 사본에 적용하고 `--plugin-dir`로 확인한다 (AC-4.1, AC-4.2)."
+      "changed": "7번 단계: 설치한 사본을 고치지 않는다. 수정안을 작업 사본에 적용하고 `--plugin-dir`로 확인한다 (AC-4.1, AC-4.2). 이름을 tstack에서 dstack으로 바꿨다 (스킬 d-mode, d-reflect, agent d-reviewer, 스크립트 dstack-check.py)."
     }
   ]
 }

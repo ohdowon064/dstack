@@ -27,9 +27,9 @@ def only(problems, prefix):
 
 def good_tree(tmp):
     """ADR-0001의 구조를 지키는 가장 작은 폴더."""
-    write(tmp, "plugins/tstack/.claude-plugin/plugin.json", "{}")
-    write(tmp, "plugins/tstack/GUIDE.md", "# 가이드")
-    write(tmp, "plugins/tstack/skills/t-mode/scripts/tstack-check.py", "")
+    write(tmp, "plugins/dstack/.claude-plugin/plugin.json", "{}")
+    write(tmp, "plugins/dstack/GUIDE.md", "# 가이드")
+    write(tmp, "plugins/dstack/skills/d-mode/scripts/dstack-check.py", "")
     write(tmp, "plugins/explain-diff/skills/explain-diff/SKILL.md", "")
     write(tmp, "plugins/explain-diff/evals/case-a/prompt.md", "p")
     write(tmp, "plugins/explain-diff/evals/case-a/graders/01.md", "g")
@@ -54,7 +54,7 @@ class Adr0001Layout(unittest.TestCase):
     def test_adr0001_3_evals_are_in_the_explain_diff_plugin_folder(self):
         self.check_rule("ADR-0001 규칙 3:")
 
-    def test_adr0001_4_guide_is_in_the_tstack_plugin_folder(self):
+    def test_adr0001_4_guide_is_in_the_dstack_plugin_folder(self):
         self.check_rule("ADR-0001 규칙 4:")
 
     def test_adr0001_5_root_has_no_skills_or_agents(self):
@@ -66,12 +66,12 @@ class Adr0001Layout(unittest.TestCase):
 
     def test_adr0001_1_checker_finds_a_missing_folder_and_a_stray_manifest(self):
         with tempfile.TemporaryDirectory() as tmp:
-            write(tmp, "plugins/tstack/.claude-plugin/plugin.json", "{}")
-            write(tmp, "tstack/.claude-plugin/plugin.json", "{}")
+            write(tmp, "plugins/dstack/.claude-plugin/plugin.json", "{}")
+            write(tmp, "dstack/.claude-plugin/plugin.json", "{}")
             found = only(support.layout_problems(Path(tmp)), "ADR-0001 규칙 1:")
         self.assertEqual(
             [
-                "ADR-0001 규칙 1: 플러그인 매니페스트가 plugins/<이름>/의 밖에 있다: tstack/.claude-plugin/plugin.json",
+                "ADR-0001 규칙 1: 플러그인 매니페스트가 plugins/<이름>/의 밖에 있다: dstack/.claude-plugin/plugin.json",
                 "ADR-0001 규칙 1: 플러그인의 폴더가 없다: plugins/explain-diff",
             ],
             found,
@@ -81,24 +81,24 @@ class Adr0001Layout(unittest.TestCase):
     def test_adr0001_2_checker_finds_repository_folders_inside_plugins(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = good_tree(tmp)
-            write(root, "plugins/tstack/docs/note.md")
+            write(root, "plugins/dstack/docs/note.md")
             write(root, "plugins/explain-diff/provenance.json", "{}")
             write(root, "plugins/tests/test_y.py")
             found = only(support.layout_problems(root), "ADR-0001 규칙 2:")
         self.assertEqual(
             [
+                "ADR-0001 규칙 2: 플러그인의 폴더가 아닌 것이 plugins/의 안에 있다: plugins/dstack/docs",
                 "ADR-0001 규칙 2: 플러그인의 폴더가 아닌 것이 plugins/의 안에 있다: plugins/explain-diff/provenance.json",
                 "ADR-0001 규칙 2: 플러그인의 폴더가 아닌 것이 plugins/의 안에 있다: plugins/tests",
-                "ADR-0001 규칙 2: 플러그인의 폴더가 아닌 것이 plugins/의 안에 있다: plugins/tstack/docs",
             ],
             found,
-            "ADR-0001 규칙 2: 스킬의 안의 scripts/(plugins/tstack/skills/t-mode/scripts)는 허용이다",
+            "ADR-0001 규칙 2: 스킬의 안의 scripts/(plugins/dstack/skills/d-mode/scripts)는 허용이다",
         )
 
     def test_adr0001_3_checker_finds_evals_in_the_skill_folder(self):
         with tempfile.TemporaryDirectory() as tmp:
-            write(tmp, "plugins/tstack/.claude-plugin/plugin.json", "{}")
-            write(tmp, "plugins/tstack/GUIDE.md")
+            write(tmp, "plugins/dstack/.claude-plugin/plugin.json", "{}")
+            write(tmp, "plugins/dstack/GUIDE.md")
             write(tmp, "plugins/explain-diff/skills/explain-diff/evals/case-a/prompt.md")
             found = only(support.layout_problems(Path(tmp)), "ADR-0001 규칙 3:")
         self.assertEqual(
@@ -112,12 +112,12 @@ class Adr0001Layout(unittest.TestCase):
     def test_adr0001_4_checker_finds_a_guide_outside_the_plugin(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = good_tree(tmp)
-            (root / "plugins/tstack/GUIDE.md").unlink()
+            (root / "plugins/dstack/GUIDE.md").unlink()
             write(root, "tstack-guide.md", "# 가이드")
             found = only(support.layout_problems(root), "ADR-0001 규칙 4:")
         self.assertEqual(
             [
-                "ADR-0001 규칙 4: 가이드가 없다: plugins/tstack/GUIDE.md",
+                "ADR-0001 규칙 4: 가이드가 없다: plugins/dstack/GUIDE.md",
                 "ADR-0001 규칙 4: 가이드가 옛 이름으로 있다: tstack-guide.md",
             ],
             found,
@@ -126,8 +126,8 @@ class Adr0001Layout(unittest.TestCase):
     def test_adr0001_5_checker_finds_skills_at_the_root(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = good_tree(tmp)
-            write(root, "skills/t-mode/SKILL.md")
-            write(root, "agents/t-reviewer.md")
+            write(root, "skills/d-mode/SKILL.md")
+            write(root, "agents/d-reviewer.md")
             found = only(support.layout_problems(root), "ADR-0001 규칙 5:")
         self.assertEqual(
             [
@@ -139,8 +139,8 @@ class Adr0001Layout(unittest.TestCase):
 
 
 class Ac2_7Guide(unittest.TestCase):
-    def test_ac2_7_tstack_plugin_folder_has_the_guide(self):
-        self.assertTrue((ROOT / "plugins/tstack/GUIDE.md").is_file(), "AC-2.7: plugins/tstack/GUIDE.md가 없다")
+    def test_ac2_7_dstack_plugin_folder_has_the_guide(self):
+        self.assertTrue((ROOT / "plugins/dstack/GUIDE.md").is_file(), "AC-2.7: plugins/dstack/GUIDE.md가 없다")
 
 
 class EvalCases(unittest.TestCase):

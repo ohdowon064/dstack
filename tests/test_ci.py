@@ -24,8 +24,8 @@ jobs:
         with:
           fetch-depth: 0
       - run: python -m unittest discover -s tests -v
-      - run: python plugins/tstack/skills/t-mode/scripts/tstack-check.py trace --tests tests
-      - run: python plugins/tstack/skills/t-mode/scripts/tstack-check.py keywords
+      - run: python plugins/dstack/skills/d-mode/scripts/dstack-check.py trace --tests tests
+      - run: python plugins/dstack/skills/d-mode/scripts/dstack-check.py keywords
   remote-install:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     steps:
@@ -33,7 +33,7 @@ jobs:
         with:
           fetch-depth: 0
       - env:
-          TSTACK_REMOTE: "1"
+          DSTACK_REMOTE: "1"
         run: python -m unittest discover -s tests -p test_remote.py -v
 """
 
@@ -77,16 +77,16 @@ class Workflow(unittest.TestCase):
             GOOD.replace("  pull_request:\n", "")
             .replace("          fetch-depth: 0\n", "          fetch-depth: 1\n")
             .replace("trace --tests tests", "trace")
-            .replace("      - run: python plugins/tstack/skills/t-mode/scripts/tstack-check.py keywords\n", "")
+            .replace("      - run: python plugins/dstack/skills/d-mode/scripts/dstack-check.py keywords\n", "")
             .replace('["3.9", "3.x"]', '["3.x"]')
             .replace("    if: github.event_name == 'push' && github.ref == 'refs/heads/main'\n", "")
-            .replace('          TSTACK_REMOTE: "1"\n', "")
+            .replace('          DSTACK_REMOTE: "1"\n', "")
         )
         self.assertEqual(
             [
                 "ADR-0004 규칙 10: `main`의 push의 조건이 없다: github.event_name == 'push'",
                 "ADR-0004 규칙 10: `main`의 push의 조건이 없다: github.ref == 'refs/heads/main'",
-                "ADR-0004 규칙 10: 환경 변수 TSTACK_REMOTE를 1로 주지 않는다",
+                "ADR-0004 규칙 10: 환경 변수 DSTACK_REMOTE를 1로 주지 않는다",
                 "ADR-0004 규칙 14: Python의 버전 3.9가 없다",
                 "ADR-0004 규칙 8: pull_request에서 돌지 않는다",
                 "ADR-0004 규칙 8: 역사와 태그를 모두 받지 않는다 (fetch-depth: 0이 checkout마다 있어야 한다)",
@@ -98,8 +98,8 @@ class Workflow(unittest.TestCase):
         )
 
     def test_adr0004_10_remote_test_runs_only_when_asked(self):
-        self.assertTrue(support.remote_enabled({"TSTACK_REMOTE": "1"}), "ADR-0004 규칙 10: TSTACK_REMOTE가 1이면 돈다")
-        for env in ({}, {"TSTACK_REMOTE": "0"}, {"TSTACK_REMOTE": ""}, {"CI": "true"}):
+        self.assertTrue(support.remote_enabled({"DSTACK_REMOTE": "1"}), "ADR-0004 규칙 10: DSTACK_REMOTE가 1이면 돈다")
+        for env in ({}, {"DSTACK_REMOTE": "0"}, {"DSTACK_REMOTE": ""}, {"CI": "true"}):
             self.assertFalse(support.remote_enabled(env), "ADR-0004 규칙 10: %r 에서는 돌지 않는다" % (env,))
 
 

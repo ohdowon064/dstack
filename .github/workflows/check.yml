@@ -42,9 +42,9 @@ jobs:
       - name: Version check
         run: python scripts/version_check.py
       - name: Trace
-        run: python plugins/tstack/skills/t-mode/scripts/tstack-check.py trace --tests tests
+        run: python plugins/dstack/skills/d-mode/scripts/dstack-check.py trace --tests tests
       - name: Keywords
-        run: python plugins/tstack/skills/t-mode/scripts/tstack-check.py keywords
+        run: python plugins/dstack/skills/d-mode/scripts/dstack-check.py keywords
 
   # GitHub에 있는 커밋을 설치한다. main에 push한 뒤에만 뜻이 있다.
   remote-install:
@@ -68,5 +68,5 @@ jobs:
           claude --version
       - name: Install both plugins from GitHub
         env:
-          TSTACK_REMOTE: "1"
+          DSTACK_REMOTE: "1"
         run: python -m unittest discover -s tests -p test_remote.py -v

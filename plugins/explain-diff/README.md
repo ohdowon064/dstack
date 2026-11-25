@@ -18,11 +18,11 @@ The skill writes the document in the language of your prompt.
 Run these commands in a Claude Code session, one at a time. Paste one line each time.
 
 ```text
-/plugin marketplace add tobyilee/tstack
+/plugin marketplace add ohdowon064/dstack
 ```
 
 ```text
-/plugin install explain-diff@tstack
+/plugin install explain-diff@dstack
 ```
 
 ## Use

@@ -40,4 +40,4 @@
 
 ## 검사
 
-`scripts/tstack-check.py keywords`가 이 규칙의 일부를 검사한다: 수준의 열과 키워드, 굵지 않은 키워드, 허용이 아닌 "수 있다".
+`scripts/dstack-check.py keywords`가 이 규칙의 일부를 검사한다: 수준의 열과 키워드, 굵지 않은 키워드, 허용이 아닌 "수 있다".

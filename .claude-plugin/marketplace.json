@@ -1,13 +1,13 @@
 {
-  "name": "tstack",
-  "description": "문서를 먼저 쓰는 개발 워크플로(tstack)와, diff를 학습 문서로 바꾸는 스킬(explain-diff).",
+  "name": "dstack",
+  "description": "문서를 먼저 쓰는 개발 워크플로(dstack)와, diff를 학습 문서로 바꾸는 스킬(explain-diff).",
   "owner": {
-    "name": "Toby Lee"
+    "name": "dowon.oh"
   },
   "plugins": [
     {
-      "name": "tstack",
-      "source": "./plugins/tstack",
+      "name": "dstack",
+      "source": "./plugins/dstack",
       "description": "문서를 먼저 쓰고, 테스트를 먼저 쓰고, 스텝마다 일지를 쓰는 개발 워크플로."
     },
     {

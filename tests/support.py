@@ -223,7 +223,7 @@ def adr_rules_without_tests(root):
 PLUGINS_DIR = "plugins"
 NOT_PLUGIN_THINGS = ("docs", "tests", "scripts", ".github", "provenance.json")
 EVALS_HOME = "plugins/explain-diff/evals"
-GUIDE = "plugins/tstack/GUIDE.md"
+GUIDE = "plugins/dstack/GUIDE.md"
 OLD_GUIDE_NAME = "tstack-guide.md"
 SKIP_DIRS = {".git", "__pycache__"}
 
@@ -241,7 +241,7 @@ def _walk(root):
                 pending.append(child)
 
 
-def layout_problems(root, plugins=("tstack", "explain-diff")):
+def layout_problems(root, plugins=("dstack", "explain-diff")):
     """ADR-0001의 규칙 1 ~ 5를 어긴 곳을 글로 준다. 글은 `ADR-0001 규칙 N:`으로 시작한다."""
     root = Path(root)
     rel = lambda path: path.relative_to(root).as_posix()
@@ -309,7 +309,7 @@ def eval_case_problems(root):
 # ------------------------------------------- 매니페스트: AC-1.x, AC-2.6, R1 ~ R4
 
 MARKETPLACE = ".claude-plugin/marketplace.json"
-MARKETPLACE_NAME = "tstack"
+MARKETPLACE_NAME = "dstack"
 VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 
 
@@ -338,7 +338,7 @@ def _depends_on(manifest, target):
     return False
 
 
-def manifest_problems(root, plugins=("tstack", "explain-diff")):
+def manifest_problems(root, plugins=("dstack", "explain-diff")):
     """마켓플레이스 매니페스트와 플러그인 매니페스트의 문제를 글로 준다. 글은 ID로 시작한다."""
     root = Path(root)
     problems = []
@@ -376,8 +376,8 @@ def manifest_problems(root, plugins=("tstack", "explain-diff")):
             problems.append("R3: 버전이 점으로 나눈 숫자 3개가 아니다: %s (%s)" % (folder, manifest["version"]))
         if manifest.get("license") != "MIT":
             problems.append("AC-2.6: 플러그인 매니페스트의 license가 MIT가 아니다: %s (%s)" % (folder, manifest.get("license")))
-        if folder == "tstack" and _depends_on(manifest, "explain-diff"):
-            problems.append("AC-1.9: 플러그인 tstack이 dependencies로 explain-diff를 요구한다")
+        if folder == "dstack" and _depends_on(manifest, "explain-diff"):
+            problems.append("AC-1.9: 플러그인 dstack이 dependencies로 explain-diff를 요구한다")
     return sorted(problems)
 
 
@@ -424,9 +424,9 @@ def license_problems(root):
 
 SOURCE_REPOSITORY = "https://github.com/tobyilee/trealworld"
 SOURCE_COMMIT = "68fc5e24b76724b37dc9cc7e974121ea347c08ed"
-INSTALL_COMMANDS = ("/plugin marketplace add tobyilee/tstack", "/plugin install tstack@tstack")
+INSTALL_COMMANDS = ("/plugin marketplace add ohdowon064/dstack", "/plugin install dstack@dstack")
 PLUGIN_DIR_COMMAND = CLI_NAME + " --plugin-dir"
-INSTALL_DOCS = ("plugins/tstack/GUIDE.md", "plugins/tstack/README.md")
+INSTALL_DOCS = ("plugins/dstack/GUIDE.md", "plugins/dstack/README.md")
 MD_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 INLINE_CODE = re.compile(r"`[^`]*`")
 # 출처 저장소의 URL: 호스트의 뒤에 tobyilee/trealworld가 온다. 스킴, `git@`, `www.`은 가리지 않는다 (Spec 01의 "읽는 법").
@@ -617,8 +617,8 @@ def tests_without_id_message(root):
 # ------------------------------------------------------- 뿌리의 README: AC-6.3 ~ AC-6.7
 
 ENGLISH_HEADING = "## English"
-ROOT_INSTALL_COMMANDS = INSTALL_COMMANDS + ("/plugin install explain-diff@tstack",)
-ROOT_LOCAL_COMMAND = PLUGIN_DIR_COMMAND + " ./plugins/tstack"
+ROOT_INSTALL_COMMANDS = INSTALL_COMMANDS + ("/plugin install explain-diff@dstack",)
+ROOT_LOCAL_COMMAND = PLUGIN_DIR_COMMAND + " ./plugins/dstack"
 
 
 def split_readme(text):
@@ -662,7 +662,7 @@ WORKFLOW = ".github/workflows/check.yml"
 
 def remote_enabled(env):
     """GitHub에서 설치하는 테스트를 돌리는가. ADR-0004 규칙 10."""
-    return env.get("TSTACK_REMOTE") == "1"
+    return env.get("DSTACK_REMOTE") == "1"
 
 
 def workflow_problems(root):
@@ -681,12 +681,12 @@ def workflow_problems(root):
         problems.append("ADR-0004 규칙 8: 역사와 태그를 모두 받지 않는다 (fetch-depth: 0이 checkout마다 있어야 한다)")
     if not any("unittest discover -s tests" in line and "-p " not in line for line in lines):
         problems.append("ADR-0004 규칙 8: 검사를 모두 돌리지 않는다 (unittest discover -s tests)")
-    if not any("tstack-check.py trace --tests tests" in line for line in lines):
+    if not any("dstack-check.py trace --tests tests" in line for line in lines):
         problems.append("ADR-0004 규칙 9: `trace --tests tests`를 돌리지 않는다")
-    if not any("tstack-check.py keywords" in line for line in lines):
+    if not any("dstack-check.py keywords" in line for line in lines):
         problems.append("ADR-0004 규칙 9: `keywords`를 돌리지 않는다")
-    if not any(re.match(r"^TSTACK_REMOTE:\s*[\"']?1[\"']?$", line) for line in lines):
-        problems.append("ADR-0004 규칙 10: 환경 변수 TSTACK_REMOTE를 1로 주지 않는다")
+    if not any(re.match(r"^DSTACK_REMOTE:\s*[\"']?1[\"']?$", line) for line in lines):
+        problems.append("ADR-0004 규칙 10: 환경 변수 DSTACK_REMOTE를 1로 주지 않는다")
     for condition in ("github.event_name == 'push'", "github.ref == 'refs/heads/main'"):
         if not any(line.startswith("if:") and condition in line for line in lines):
             problems.append("ADR-0004 규칙 10: `main`의 push의 조건이 없다: %s" % condition)

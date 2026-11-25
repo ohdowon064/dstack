@@ -1,14 +1,14 @@
-# tstack 가이드
+# dstack 가이드
 
-- tstack은 trealworld 프로젝트의 일지 57스텝과 커밋 24개에서 뽑은 개발 워크플로의 스킬 세트다.
+- dstack은 trealworld 프로젝트의 일지 57스텝과 커밋 24개에서 뽑은 개발 워크플로의 스킬 세트다.
 - 구조는 Lauren Tan의 pstack의 원리를 따른다. 근거는 trealworld의 [`like-pstack.md`](https://github.com/tobyilee/trealworld/blob/68fc5e24b76724b37dc9cc7e974121ea347c08ed/like-pstack.md)다.
-- 플러그인의 위치: 이 가이드가 있는 폴더 (저장소의 `plugins/tstack/`). 기준: 2026-11-17.
+- 플러그인의 위치: 이 가이드가 있는 폴더 (저장소의 `plugins/dstack/`). 기준: 2026-11-17.
 
 ---
 
 ## 0. 30초 요약
 
-tstack은 **라우터 1개 + playbook 10개 + principle 12개 + 검사 스크립트 1개 + 회고 스킬 1개 + 리뷰어 agent 1개**다.
+dstack은 **라우터 1개 + playbook 10개 + principle 12개 + 검사 스크립트 1개 + 회고 스킬 1개 + 리뷰어 agent 1개**다.
 
 당신이 하는 일은 셋이다.
 
@@ -31,20 +31,20 @@ AI가 하는 일은 여섯이다.
 
 | 방법 | 명령 | 언제 쓰는가 |
 |---|---|---|
-| 설치 | `/plugin marketplace add tobyilee/tstack` 뒤에 `/plugin install tstack@tstack` | 마켓플레이스를 등록하고 플러그인을 설치한다. 모든 프로젝트에서 쓴다. |
-| 로컬의 변경을 바로 적용하기 | `claude --plugin-dir ./plugins/tstack` | 저장소를 받은 폴더에서 플러그인의 파일을 고친 뒤에 쓴다. 설치하지 않는다. Claude Code가 폴더를 그 자리에서 읽는다. |
+| 설치 | `/plugin marketplace add ohdowon064/dstack` 뒤에 `/plugin install dstack@dstack` | 마켓플레이스를 등록하고 플러그인을 설치한다. 모든 프로젝트에서 쓴다. |
+| 로컬의 변경을 바로 적용하기 | `claude --plugin-dir ./plugins/dstack` | 저장소를 받은 폴더에서 플러그인의 파일을 고친 뒤에 쓴다. 설치하지 않는다. Claude Code가 폴더를 그 자리에서 읽는다. |
 
-- 설치한 뒤에 `/`의 메뉴에 `/tstack:t-mode`와 `/tstack:t-reflect`가 있는지 본다.
-- tstack 저장소의 CI가 push마다 `claude plugin validate --strict`를 돌린다. `main`의 push의 뒤에는 GitHub에서 플러그인을 설치해 본다.
+- 설치한 뒤에 `/`의 메뉴에 `/dstack:d-mode`와 `/dstack:d-reflect`가 있는지 본다.
+- dstack 저장소의 CI가 push마다 `claude plugin validate --strict`를 돌린다. `main`의 push의 뒤에는 GitHub에서 플러그인을 설치해 본다.
 - 검사 스크립트는 Python 3만 있으면 돈다. 다른 패키지는 필요하지 않다.
 
 스킬의 이름:
 
 | 이름 | 부르는 방법 | 역할 |
 |---|---|---|
-| `t-mode` | `/tstack:t-mode <목표>`. 요청이 맞으면 저절로 불린다. | 입구. 모든 작업은 여기로 온다. |
-| `t-reflect` | `/tstack:t-reflect`. 직접 불러야 한다. | 일지에서 반복된 교정을 찾아 tstack을 고친다. |
-| `t-reviewer` | 부르지 않는다. **리뷰** playbook이 부른다. | 쓴 사람이 아닌 agent의 리뷰. |
+| `d-mode` | `/dstack:d-mode <목표>`. 요청이 맞으면 저절로 불린다. | 입구. 모든 작업은 여기로 온다. |
+| `d-reflect` | `/dstack:d-reflect`. 직접 불러야 한다. | 일지에서 반복된 교정을 찾아 dstack을 고친다. |
+| `d-reviewer` | 부르지 않는다. **리뷰** playbook이 부른다. | 쓴 사람이 아닌 agent의 리뷰. |
 
 ---
 
@@ -112,13 +112,13 @@ prompt에는 아래의 5가지만 넣는다. 절차와 스킬의 이름은 넣�
 | 4 | "작업 1을 한다." → `cm` → "리뷰" → `cmp` | 작업마다 반복한다. |
 | 5 | 작업 2 ~ 3개마다 "결정의 확인" | 쌓이기 전에 한다. |
 | 6 | 슬라이스의 끝에 "대조" | 한 번 한다. |
-| 7 | 슬라이스의 끝에 `/tstack:t-reflect` | 한 번 한다. |
+| 7 | 슬라이스의 끝에 `/dstack:d-reflect` | 한 번 한다. |
 
 ---
 
 ## 4. 보고를 읽는 법
 
-모든 스텝은 같은 모양의 보고로 끝난다 ([`report-template.md`](skills/t-mode/references/report-template.md)).
+모든 스텝은 같은 모양의 보고로 끝난다 ([`report-template.md`](skills/d-mode/references/report-template.md)).
 
 | 절 | 당신이 볼 것 |
 |---|---|
@@ -160,13 +160,13 @@ prompt에는 아래의 5가지만 넣는다. 절차와 스킬의 이름은 넣�
 | "**규칙을 검사로 옮긴다**. 테스트로 강제해." | 테스트나 스크립트를 더한다. | 스텝 44 |
 | "**원인을 고친다**. 다른 곳에도 있어?" | 넓게 보고 원인의 문장을 쓴다. | 스텝 52 |
 
-원칙의 본문은 [`skills/t-mode/principles/`](skills/t-mode/principles/)에 있다. 본문의 절은 여섯이다: 규칙, 왜, 방법, 멈춤, 쓴 흔적, 사례.
+원칙의 본문은 [`skills/d-mode/principles/`](skills/d-mode/principles/)에 있다. 본문의 절은 여섯이다: 규칙, 왜, 방법, 멈춤, 쓴 흔적, 사례.
 
 ---
 
 ## 6. AI가 묻지 않는 것과 묻는 것
 
-pstack은 "되돌릴 수 있으면 진행한다"가 기본이다. tstack은 다르다. **스텝의 안에서는 진행하고, 스텝의 사이에서는 멈춘다.**
+pstack은 "되돌릴 수 있으면 진행한다"가 기본이다. dstack은 다르다. **스텝의 안에서는 진행하고, 스텝의 사이에서는 멈춘다.**
 
 | 구분 | 예 |
 |---|---|
@@ -194,19 +194,19 @@ AI는 묻기 전에 분류한다.
 | `trace` | spec과 domain의 ID가 plan에 모두 있는가. ID마다 이름에 `ac1_1_`, `r4_`가 있는 테스트가 있는가. | 설계 문서, plan의 작업, 대조, 현황 |
 | `keywords` | 수준의 열과 문장의 키워드가 맞는가. 굵지 않은 "반드시". 허용이 아닌 "수 있다". | 설계 문서, 대조 |
 | `journal` | 바뀐 파일이 있는데 오늘의 일지가 바뀌지 않았는가. | 마무리 |
-| `self` | 라우터의 색인과 파일이 맞는가. playbook이 `**보고:**`로 끝나는가. | tstack을 고친 뒤 |
+| `self` | 라우터의 색인과 파일이 맞는가. playbook이 `**보고:**`로 끝나는가. | dstack을 고친 뒤 |
 
-직접 돌리는 방법. 아래의 명령은 tstack 저장소를 받은 폴더의 뿌리에서 돈다. 그 저장소의 `docs/`를 검사한다.
+직접 돌리는 방법. 아래의 명령은 dstack 저장소를 받은 폴더의 뿌리에서 돈다. 그 저장소의 `docs/`를 검사한다.
 
 ```bash
-python3 plugins/tstack/skills/t-mode/scripts/tstack-check.py trace --tests tests
+python3 plugins/dstack/skills/d-mode/scripts/dstack-check.py trace --tests tests
 ```
 
 ```bash
-python3 plugins/tstack/skills/t-mode/scripts/tstack-check.py keywords
+python3 plugins/dstack/skills/d-mode/scripts/dstack-check.py keywords
 ```
 
-다른 프로젝트에서는 그 프로젝트의 뿌리에서 같은 스크립트를 전체 경로로 돌린다. 세션의 안에서는 `t-mode`가 이 스크립트를 자기의 폴더에서 찾아서 돌린다.
+다른 프로젝트에서는 그 프로젝트의 뿌리에서 같은 스크립트를 전체 경로로 돌린다. 세션의 안에서는 `d-mode`가 이 스크립트를 자기의 폴더에서 찾아서 돌린다.
 
 - `trace`는 테스트의 폴더를 `src/test`에서 찾는다. 다른 폴더면 `--tests <폴더>`를 준다. 문서만 보려면 `--no-tests`를 준다.
 - 문서의 폴더가 `docs`가 아니면 `--docs <폴더>`를 준다.
@@ -236,9 +236,9 @@ python3 plugins/tstack/skills/t-mode/scripts/tstack-check.py keywords
 
 ---
 
-## 8. tstack을 키우는 법
+## 8. dstack을 키우는 법
 
-작업의 중간에 스킬을 고치지 않는다. 슬라이스의 끝에 `/tstack:t-reflect`를 부른다.
+작업의 중간에 스킬을 고치지 않는다. 슬라이스의 끝에 `/dstack:d-reflect`를 부른다.
 
 | 규칙 | 뜻 |
 |---|---|
@@ -246,13 +246,13 @@ python3 plugins/tstack/skills/t-mode/scripts/tstack-check.py keywords
 | 강제의 사다리 | 구조 → 스크립트와 아키텍처 테스트 → 테스트 → 글. 위에서부터 고른다. |
 | 승인의 전에는 고치지 않는다 | 수정안을 "받아들인다, 버린다, 미룬다"로 보여 주고 기다린다. |
 | 다른 커밋 | 스킬의 변경은 프로젝트의 변경과 나눈다. |
-| 프로젝트의 것은 프로젝트에 | 기술과 패키지의 이름은 tstack이 아니고 그 프로젝트의 ADR에 넣는다. |
+| 프로젝트의 것은 프로젝트에 | 기술과 패키지의 이름은 dstack이 아니고 그 프로젝트의 ADR에 넣는다. |
 
 손으로 고칠 때의 규칙:
 
 - 라우터에는 색인 한 줄만 더한다. 본문은 파일로 만든다.
 - playbook은 25줄 이하다. 첫 단계가 기준을 잡는다. 마지막 줄이 `**보고:**`다.
-- 고친 뒤에 `tstack-check.py self`를 돌린다.
+- 고친 뒤에 `dstack-check.py self`를 돌린다.
 
 ---
 
@@ -292,22 +292,22 @@ python3 plugins/tstack/skills/t-mode/scripts/tstack-check.py keywords
 | 요구하지 않은 것을 미리 만들지 않는다 | 19, 25, 30 | 스텝의 범위만 한다 |
 | ID가 고칠 곳을 알려 줬다 (교정이 아니고 확인된 방법이다) | 13, 17, 44 | ID로 잇는다. `trace` 검사 |
 | `git add -A`가 다른 파일을 넣었다 | 32, 36 | 마무리의 1번과 6번. 라우터의 "항상" |
-| 쓴 사람이 자기의 결정을 다시 보면 모두 "유지"다 | 54 | `t-reviewer` agent. 리뷰의 4번 |
+| 쓴 사람이 자기의 결정을 다시 보면 모두 "유지"다 | 54 | `d-reviewer` agent. 리뷰의 4번 |
 
 마지막 줄은 한 번만 나왔다. 그래도 넣었다. `like-pstack.md`의 검증 모델("작성자는 판정자가 아니다")이 같은 것을 말한다. 근거가 일지와 pstack의 두 곳이다.
 
 ### 9.3 pstack에서 가져온 것 8가지
 
-| # | pstack의 생각 | tstack에서 |
+| # | pstack의 생각 | dstack에서 |
 |---|---|---|
-| 1 | 입구 하나 | `t-mode`. 사람은 목표만 말한다. |
+| 1 | 입구 하나 | `d-mode`. 사람은 목표만 말한다. |
 | 2 | 색인과 본문의 분리 | 라우터는 85줄이다. 본문은 파일 28개에 있다. `self`가 검사한다. |
 | 3 | todo에 그대로 복사 | 건너뛴 단계는 `skip: <이유>`로 남는다. |
 | 4 | 조건 → 행동 | 라우터의 "항상"과 원칙의 색인의 "언제". |
 | 5 | 검증을 구조에 넣기 | 모든 playbook의 1번 단계가 기준을 잡는다. |
 | 6 | 보고 계약 | `report-template.md`와 playbook마다의 `**보고:**` 줄. |
 | 7 | 자율성 계약 | 스텝의 안과 사이를 나눴다. pstack과 다르다. |
-| 8 | 교정을 구조로 | `t-reflect`와 `tstack-check.py`. |
+| 8 | 교정을 구조로 | `d-reflect`와 `dstack-check.py`. |
 
 ### 9.4 pstack과 다르게 한 것
 
@@ -332,7 +332,7 @@ python3 plugins/tstack/skills/t-mode/scripts/tstack-check.py keywords
 | 리뷰 메모를 모두 "남긴다" | 다음 층에서 더 큰 모양으로 돌아온다 (스텝 37의 메모 2). | 메모마다 고친다, plan에 넣는다, 남긴다를 고른다. |
 | 묶어서 승인하고 잊는다 | 묶음의 항목은 덜 검토된다 (스텝 14 → 16). | 영향이 큰 것은 하나씩 본다. |
 | 보고의 "미확정"을 지나친다 | 실행하지 않은 검증이 통과로 남는다. | 미확정의 이유를 읽는다. |
-| 작업의 중간에 스킬을 고친다 | 변경을 검토하지 못한다. | `t-reflect`. 다른 커밋. |
+| 작업의 중간에 스킬을 고친다 | 변경을 검토하지 못한다. | `d-reflect`. 다른 커밋. |
 | 검사가 실패하면 검사를 고친다 | 기준이 움직인다. | 문서나 코드를 고친다. 검사가 틀렸으면 그것을 따로 보고한다. |
 
 ---
@@ -340,22 +340,22 @@ python3 plugins/tstack/skills/t-mode/scripts/tstack-check.py keywords
 ## 11. 파일의 지도
 
 ```text
-(플러그인의 폴더. 저장소에서는 plugins/tstack/)
+(플러그인의 폴더. 저장소에서는 plugins/dstack/)
 .claude-plugin/plugin.json             플러그인의 이름과 버전
 README.md
 GUIDE.md                               이 문서
 LICENSE
-agents/t-reviewer.md                   독립 리뷰어
+agents/d-reviewer.md                   독립 리뷰어
 skills/
-  t-mode/
+  d-mode/
     SKILL.md                           라우터: 색인만
     playbooks/                         10개: kickoff, design-docs, plan-task, review, fix,
                                        conformance, decisions, status, wrap-up, figure-it-out
     principles/                        12개
     references/                        journal-format, doc-style, doc-templates,
                                        review-memo, report-template, project-rules
-    scripts/tstack-check.py            trace, keywords, journal, self
-  t-reflect/SKILL.md                   회고
+    scripts/dstack-check.py            trace, keywords, journal, self
+  d-reflect/SKILL.md                   회고
 ```
 
-읽는 순서: [`SKILL.md`](skills/t-mode/SKILL.md) → [`plan-task.md`](skills/t-mode/playbooks/plan-task.md) → [`see-it-fail.md`](skills/t-mode/principles/see-it-fail.md) → [`report-template.md`](skills/t-mode/references/report-template.md).
+읽는 순서: [`SKILL.md`](skills/d-mode/SKILL.md) → [`plan-task.md`](skills/d-mode/playbooks/plan-task.md) → [`see-it-fail.md`](skills/d-mode/principles/see-it-fail.md) → [`report-template.md`](skills/d-mode/references/report-template.md).

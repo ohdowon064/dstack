@@ -1,9 +1,9 @@
 ---
-name: t-mode
-description: 문서를 먼저 쓰고(브레인스토밍 → spec → domain → ADR → plan), 테스트를 먼저 쓰고, 스텝마다 일지를 쓰는 개발 방식이다. 한 번에 한 스텝만 한다. 이런 요청에 쓴다. /t-mode, "tstack으로", 킥오프나 브레인스토밍, spec · domain · ADR · plan 작성, "plan의 작업 N을 한다", "다음 작업", 커밋의 리뷰나 설명 문서, 리뷰 메모나 결함의 수정, 문서와 코드의 대조, "남은 작업은", `docs/journal`이 있는 프로젝트의 커밋 요청.
+name: d-mode
+description: 문서를 먼저 쓰고(브레인스토밍 → spec → domain → ADR → plan), 테스트를 먼저 쓰고, 스텝마다 일지를 쓰는 개발 방식이다. 한 번에 한 스텝만 한다. 이런 요청에 쓴다. /d-mode, "dstack으로", 킥오프나 브레인스토밍, spec · domain · ADR · plan 작성, "plan의 작업 N을 한다", "다음 작업", 커밋의 리뷰나 설명 문서, 리뷰 메모나 결함의 수정, 문서와 코드의 대조, "남은 작업은", `docs/journal`이 있는 프로젝트의 커밋 요청.
 ---
 
-# t-mode
+# d-mode
 
 playbook, principle, reference, script는 이 파일의 옆에 있다 (이 스킬의 base directory). 파일은 적용하기 전에 끝까지 읽는다. 이 파일에는 색인만 있다.
 
@@ -19,7 +19,7 @@ playbook, principle, reference, script는 이 파일의 옆에 있다 (이 스�
 - 문서를 쓰거나 고친다 → `references/doc-style.md`.
 - 커밋 → `git status`를 먼저 읽는다. 경로를 지정해서 올린다. `git add -A`를 쓰지 않는다.
 - 사용자에게 묻기 전 → 분류한다. 실행해서 볼 수 있는 사실은 실행한다. 승인된 결정에서 답이 나오면 묻지 않는다. 사용자만 정할 수 있는 것을 묶어서 한 번에 묻는다. 선택지와 권장을 준다.
-- 같은 교정을 두 번 받았다 → 일지의 관찰에 적는다. `t-reflect` 스킬이 규칙이나 검사로 올린다.
+- 같은 교정을 두 번 받았다 → 일지의 관찰에 적는다. `d-reflect` 스킬이 규칙이나 검사로 올린다.
 
 ## 원칙
 
@@ -50,7 +50,7 @@ playbook, principle, reference, script는 이 파일의 옆에 있다 (이 스�
 
 - 주 대화가 playbook과 todo를 가진다. subagent에게 playbook의 실행을 맡기지 않는다.
 - subagent의 brief마다 사용자의 목표를 다시 쓴다. subagent의 보고는 증거가 아니다. diff와 출력을 직접 읽는다.
-- 리뷰는 쓴 사람이 아닌 agent가 한다: `t-reviewer`. 내 결론을 주지 않는다. 대상과 문서의 경로만 준다.
+- 리뷰는 쓴 사람이 아닌 agent가 한다: `d-reviewer`. 내 결론을 주지 않는다. 대상과 문서의 경로만 준다.
 
 ## 보고
 
@@ -77,7 +77,7 @@ playbook, principle, reference, script는 이 파일의 옆에 있다 (이 스�
 
 ## 검사 스크립트
 
-`scripts/tstack-check.py`는 글로 쓴 규칙을 검사로 바꾼 것이다. playbook이 부른다. 통과시키려고 스크립트, ID, 끝의 조건을 바꾸지 않는다.
+`scripts/dstack-check.py`는 글로 쓴 규칙을 검사로 바꾼 것이다. playbook이 부른다. 통과시키려고 스크립트, ID, 끝의 조건을 바꾸지 않는다.
 
 - `trace`: spec과 domain의 ID가 plan과 테스트의 이름에 모두 있는가.
 - `keywords`: 문서의 RFC 2119 키워드가 규칙대로 쓰였는가.

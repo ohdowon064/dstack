@@ -24,7 +24,7 @@ def only(problems, prefix):
 
 def good_tree(tmp):
     write(tmp, "LICENSE", MIT)
-    for name in ("tstack", "explain-diff"):
+    for name in ("dstack", "explain-diff"):
         write(tmp, "plugins/%s/LICENSE" % name, MIT)
         write(tmp, "plugins/%s/README.md" % name, "# %s\n" % name)
     return Path(tmp)
@@ -57,9 +57,9 @@ class LicenseAndReadme(unittest.TestCase):
     def test_ac6_1_checker_finds_every_license_problem(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = good_tree(tmp)
-            (root / "plugins/tstack/README.md").unlink()
+            (root / "plugins/dstack/README.md").unlink()
             (root / "plugins/explain-diff/LICENSE").unlink()
-            write(root, "plugins/tstack/LICENSE", MIT.replace("2026 Toby Lee", "2026 Someone"))
+            write(root, "plugins/dstack/LICENSE", MIT.replace("2026 Toby Lee", "2026 Someone"))
             found = support.license_problems(root)
             write(root, "LICENSE", "Apache License\nVersion 2.0\n")
             apache = only(support.license_problems(root), "AC-6.")
@@ -67,9 +67,9 @@ class LicenseAndReadme(unittest.TestCase):
             missing = only(support.license_problems(root), "AC-6.")
         self.assertEqual(
             [
-                "AC-2.4: 플러그인의 폴더에 README.md가 없다: plugins/tstack",
+                "AC-2.4: 플러그인의 폴더에 README.md가 없다: plugins/dstack",
                 "AC-2.5: 플러그인의 폴더에 LICENSE가 없다: plugins/explain-diff",
-                "R6: LICENSE의 내용이 저장소의 뿌리의 것과 다르다: plugins/tstack/LICENSE",
+                "R6: LICENSE의 내용이 저장소의 뿌리의 것과 다르다: plugins/dstack/LICENSE",
             ],
             found,
         )

@@ -9,10 +9,10 @@
 - plan의 "검증할 내용"은 ID를 가리킨다. 문장을 다시 쓰지 않는다.
 - 테스트의 이름은 ID로 시작한다 (`ac1_1_…`, `r4_…`, `adr0003_…`). 실패의 글에 ID가 나온다.
 - ID를 다시 매기지 않는다. 새 항목은 끝에 붙인다. 이미 쓴 ID가 가리키는 것은 바뀌지 않는다.
-- 문서를 고친 뒤에 `scripts/tstack-check.py trace`를 돌린다.
+- 문서를 고친 뒤에 `scripts/dstack-check.py trace`를 돌린다.
 
 **멈춤:** ID가 없는 요구를 구현하지 않는다. 먼저 문서에 ID를 만든다.
 
-**쓴 흔적:** `tstack-check.py trace`의 출력이 통과다.
+**쓴 흔적:** `dstack-check.py trace`의 출력이 통과다.
 
 **사례:** 스텝 17. 질문 1개의 답이 문서 4개를 바꿨다. 수용 기준 3개를 끝에 더했다 (AC-1.8, 2.5, 3.5). 일지: [2026-11-17](https://github.com/tobyilee/trealworld/blob/68fc5e24b76724b37dc9cc7e974121ea347c08ed/docs/journal/2026-11-17.md).
