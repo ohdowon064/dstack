@@ -109,10 +109,10 @@ python3 scripts/version_check.py
 
 Claude Code의 CLI가 `PATH`에 있으면 검사가 `claude plugin validate --strict`와 설치를 돌린다. 임시의 설정 폴더에서 돌린다. 사용자의 설정은 바뀌지 않는다. CLI가 없으면 그 테스트를 건너뛴다.
 
+## 출처
+
+dstack은 Toby Lee의 [tstack](https://github.com/tobyilee/tstack)을 내 작업 방식에 맞춰 고친 포크다. tstack의 구조는 Lauren Tan의 pstack의 원리를 따른다. 두 프로젝트에 감사한다.
+
 ## 라이선스
 
 MIT. [LICENSE](LICENSE)를 본다.
-
-## 감사
-
-dstack은 Toby Lee의 [tstack](https://github.com/tobyilee/tstack)을 내 작업 방식에 맞춰 고친 포크다. tstack의 구조는 Lauren Tan의 pstack의 원리를 따른다. 두 프로젝트에 감사한다.
