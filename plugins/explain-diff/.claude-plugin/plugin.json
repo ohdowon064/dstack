@@ -1,8 +1,0 @@
-{
-  "name": "explain-diff",
-  "version": "0.1.1",
-  "description": "Turn a diff, commit, branch, or pull request into a self-contained HTML learning document: background first, the core intuition, a literate diff in logical order, and a recall quiz.",
-  "author": { "name": "Toby Lee" },
-  "license": "MIT",
-  "keywords": ["explain-diff", "diff", "code-review", "learning", "html", "quiz"]
-}
