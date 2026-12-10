@@ -29,6 +29,7 @@ License: MIT.
 | 플러그인 | 하는 일 | 부르는 방법 | 문서 |
 |---|---|---|---|
 | `dstack` | 문서를 먼저 쓰고(브레인스토밍 → spec → domain → ADR → plan), 테스트를 먼저 쓰고, 스텝마다 일지를 쓴다. 한 번에 한 스텝만 한다. | `/dstack:d-mode <목표>` | [README](plugins/dstack/README.md), [가이드](plugins/dstack/GUIDE.md) |
+| `explain-diff` | diff, 커밋, 가지, PR을 HTML 학습 문서 하나로 바꾼다: 배경, 핵심의 생각, 논리의 순서의 diff, 확인의 퀴즈. dstack에 들어 있다. | `/dstack:explain-diff` | [SKILL](plugins/dstack/skills/explain-diff/SKILL.md) |
 
 dstack에는 `explain-diff` 스킬이 들어 있다. 이 스킬은 diff를 HTML 학습 문서 하나로 바꾼다. 리뷰의 단계가 이 스킬로 설명 문서를 만든다. 따로 부를 때는 `/dstack:explain-diff`를 쓴다.
 

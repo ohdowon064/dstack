@@ -3,11 +3,5 @@ __pycache__/
 # OMC의 작업 상태
 .omc/
 
-# 이 저장소의 개발용 파일. 플러그인의 사용자는 쓰지 않는다.
-/CLAUDE.md
-/docs/
-/tests/
-/scripts/
-/.github/
-/provenance.json
+# explain-diff는 plugins/dstack/skills/explain-diff/로 옮겼다. 이 폴더는 옛 사본이다.
 /plugins/explain-diff/
