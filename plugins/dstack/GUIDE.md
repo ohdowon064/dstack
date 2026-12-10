@@ -318,7 +318,7 @@ python3 plugins/dstack/skills/d-mode/scripts/dstack-check.py keywords
 | 일지가 감사 기록이다 | pstack은 TSV를 쓴다. trealworld는 이미 스텝마다 일지를 쓴다. 두 개를 두지 않았다. |
 | 회고의 입력이 대화의 기록이 아니고 일지다 | 일지에 교정과 관찰이 이미 있다. |
 | 문서의 언어가 한국어다 | trealworld의 규칙이다. |
-| 설명 문서는 `explain-diff` 스킬을 이름으로 부른다 | 내용을 복사하지 않는다. 스킬이 없으면 그 단계는 `skip`이다. |
+| 설명 문서는 `explain-diff` 스킬을 이름으로 부른다 | 내용을 복사하지 않는다. 사용자가 설명 문서를 요청하지 않으면 그 단계는 `skip`이다. |
 
 ---
 
