@@ -35,3 +35,4 @@ claude --plugin-dir ./plugins/dstack
 | 검사 | `skills/d-mode/scripts/dstack-check.py` | `trace`, `keywords`, `journal`, `self` |
 | 회고 | `skills/d-reflect/SKILL.md` | 일지에서 반복된 교정을 찾아 스킬을 고친다 |
 | 리뷰어 | `agents/d-reviewer.md` | 쓴 사람이 아닌 agent의 리뷰 |
+| 설명 문서 | `skills/explain-diff/SKILL.md` | diff를 HTML 학습 문서 하나로 바꾼다. 리뷰의 5단계가 부른다. Toby Lee의 explain-diff를 옮겼다 |
